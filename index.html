@@ -3,278 +3,245 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Art of Personal Space | 개인 공간의 예술적 확장</title>
-  <!-- Tailwind CSS -->
+  <title>Art of Personal Space | 거실을 위한 투명 디스플레이 아트 인테리어</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Cormorant Garamond, Playfair Display & Noto Sans KR -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <!-- Pretendard CDN for crisp Korean UI typography -->
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
             emeraldDeep: '#0F2928',
-            emeraldDark: '#091A19',
             charcoalWarm: '#121212',
-            charcoalCard: '#1A1C1B',
             alabaster: '#F7F5F0',
-            alabasterMuted: '#E6E2D8',
-            goldBrush: '#C5A059',
-            goldLight: '#DFC183',
+            goldAccent: '#C5A059',
+            goldHover: '#B08D46',
           },
           fontFamily: {
-            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'serif'],
-            sans: ['Pretendard', '"Noto Sans KR"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-          },
-          boxShadow: {
-            'glass': '0 25px 50px -12px rgba(0, 0, 0, 0.55)',
-            'gold-glow': '0 0 25px rgba(197, 160, 89, 0.25)',
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Noto Sans KR"', 'sans-serif'],
           }
         }
       }
     }
   </script>
-
   <style>
-    /* Custom Glass & Architectural Styling */
     body {
-      background-color: #121212;
-      color: #F7F5F0;
-      font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
-      overflow-x: hidden;
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #F7F5F0;
+      color: #121212;
+      word-break: keep-all;
     }
-
+    .font-display {
+      font-family: 'Cormorant Garamond', 'Noto Sans KR', serif;
+    }
+    @keyframes driftSky {
+      0% { transform: translateX(0%) scale(1.08); }
+      50% { transform: translateX(-4%) scale(1.1); }
+      100% { transform: translateX(0%) scale(1.08); }
+    }
+    @keyframes twinkleStars {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+    .animate-sky-drift {
+      animation: driftSky 24s ease-in-out infinite;
+    }
+    .animate-sky-paused {
+      animation-play-state: paused !important;
+    }
+    .animate-twinkle {
+      animation: twinkleStars 5s ease-in-out infinite;
+    }
     .glass-panel {
-      background: rgba(15, 41, 40, 0.45);
+      background: rgba(18, 18, 18, 0.72);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(197, 160, 89, 0.22);
+      border: 1px solid rgba(197, 160, 89, 0.25);
     }
-
-    .glass-oled-frame {
-      box-shadow:
-        inset 0 0 0 1px rgba(255, 255, 255, 0.25),
-        inset 0 0 24px rgba(197, 160, 89, 0.12),
-        0 24px 60px rgba(0, 0, 0, 0.7);
-    }
-
-    /* Subtle Range Slider Styling */
     input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      background: transparent;
-      cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-runnable-track {
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(247, 245, 240, 0.2);
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      margin-top: -6px;
-      background-color: #C5A059;
-      height: 16px;
-      width: 16px;
-      border-radius: 50%;
-      border: 2px solid #F7F5F0;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
-      transition: transform 0.15s ease;
-    }
-    input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.15);
-    }
-
-    /* Smooth transitions for room lighting */
-    .room-transition {
-      transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Architectural grid lines */
-    .arch-grid-bg {
-      background-image: 
-        linear-gradient(to right, rgba(197, 160, 89, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(197, 160, 89, 0.05) 1px, transparent 1px);
-      background-size: 64px 64px;
+      accent-color: #C5A059;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-goldBrush selection:text-charcoalWarm">
+<body class="antialiased selection:bg-goldAccent selection:text-white">
 
-  <!-- Navigation Header -->
-  <header class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-charcoalWarm/80 backdrop-blur-md border-b border-goldBrush/15">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-      <a href="#top" class="flex items-center gap-3 group">
-        <div class="w-8 h-8 rounded-lg border border-goldBrush/60 flex items-center justify-center bg-emeraldDeep/60 group-hover:border-goldBrush transition">
-          <span class="font-serif text-goldBrush text-lg font-semibold">A</span>
-        </div>
-        <div>
-          <span class="font-serif text-lg sm:text-xl tracking-wide text-alabaster block leading-none">Art of Personal Space</span>
-          <span class="text-[10px] sm:text-xs text-goldBrush/90 tracking-widest uppercase">개인 공간의 예술적 확장</span>
-        </div>
+  <!-- Navigation -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-charcoalWarm/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="w-2.5 h-2.5 rounded-full bg-goldAccent group-hover:scale-125 transition-transform"></span>
+        <span class="font-display text-xl tracking-wider text-alabaster font-semibold">Art of Personal Space</span>
       </a>
-
-      <!-- Desktop Nav -->
       <nav class="hidden md:flex items-center gap-8 text-sm text-alabaster/80">
-        <a href="#simulator" class="hover:text-goldBrush transition">시제품 체험 (A·B / TPO)</a>
-        <a href="#insights" class="hover:text-goldBrush transition">발견 · 시장 리서치</a>
-        <a href="#pricing" class="hover:text-goldBrush transition">투명 견적 시뮬레이터</a>
-        <a href="#showroom" class="hover:text-goldBrush transition">쇼룸 검증 · 상담</a>
+        <a href="#demo" class="hover:text-goldAccent transition-colors">서비스 시연</a>
+        <a href="#experience" class="hover:text-goldAccent transition-colors">거실 연출 방식</a>
+        <a href="#quote" class="hover:text-goldAccent transition-colors">투명 견적 시뮬레이터</a>
+        <a href="#consult" class="hover:text-goldAccent transition-colors">쇼룸 체험 · 상담</a>
       </nav>
-
-      <div class="flex items-center gap-3">
-        <a href="#showroom" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-goldBrush text-charcoalWarm hover:bg-goldLight transition shadow-gold-glow">
-          쇼룸 체험 신청
-        </a>
-      </div>
+      <a href="#consult" class="px-4 py-2 rounded-full bg-goldAccent hover:bg-goldHover text-charcoalWarm text-xs font-semibold tracking-wide transition-colors">
+        쇼룸 체험 예약
+      </a>
     </div>
   </header>
 
-  <!-- 1. HERO SECTION -->
-  <section id="top" class="relative min-h-screen pt-24 pb-16 sm:pt-32 sm:pb-24 flex items-center arch-grid-bg overflow-hidden">
-    <!-- Ambient radial glow -->
-    <div class="absolute -top-24 -left-24 w-96 h-96 bg-emeraldDeep/60 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute bottom-0 right-0 w-[32rem] h-[32rem] bg-goldBrush/10 rounded-full blur-3xl pointer-events-none"></div>
+  <!-- Hero Section -->
+  <section class="relative min-h-screen pt-24 pb-16 flex items-center bg-charcoalWarm text-alabaster overflow-hidden">
+    <!-- Subtle Architectural Grid -->
+    <div class="absolute inset-0 opacity-15 pointer-events-none"
+         style="background-image: linear-gradient(to right, rgba(197,160,89,0.2) 1px, transparent 1px), linear-gradient(to bottom, rgba(197,160,89,0.2) 1px, transparent 1px); background-size: 72px 72px;">
+    </div>
+    <div class="absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full bg-emeraldDeep/60 blur-3xl pointer-events-none"></div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        
-        <!-- Left Copy -->
-        <div class="lg:col-span-5 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emeraldDeep/80 border border-goldBrush/30 text-goldBrush text-xs font-medium tracking-wider">
-            <span class="w-2 h-2 rounded-full bg-goldBrush animate-pulse"></span>
-            TRANSPARENT OLED INTERIOR ART SERVICE
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-12 items-center relative z-10 w-full">
+      <div class="lg:col-span-5 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-goldAccent/40 bg-emeraldDeep/50 text-goldAccent text-xs tracking-wider uppercase">
+          Transparent OLED Art Interior
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-[52px] font-light leading-[1.2] tracking-tight">
+          거실의 빛과 가구 위에<br />
+          <span class="font-semibold text-goldAccent">작품의 깊이</span>를 더하다
+        </h1>
+        <p class="text-alabaster/75 text-base sm:text-lg leading-relaxed font-light">
+          전시장을 나서면 멈추던 감상을 우리 집 거실로 확장합니다.
+          꺼져 있을 때는 투명한 유리처럼 공간을 비우고, 켜지는 순간 거실 조명과 소파 배치에 맞춘 입체적인 명화 연출을 완성합니다.
+        </p>
+        <div class="pt-2 flex flex-wrap items-center gap-4">
+          <a href="#demo" class="px-6 py-3.5 rounded-full bg-goldAccent hover:bg-goldHover text-charcoalWarm font-semibold text-sm transition-all shadow-lg shadow-goldAccent/20">
+            거실 시연 체험하기
+          </a>
+          <a href="#consult" class="px-6 py-3.5 rounded-full border border-alabaster/30 hover:border-goldAccent text-alabaster hover:text-goldAccent text-sm font-medium transition-all">
+            설치·견적 상담 신청
+          </a>
+        </div>
+        <div class="pt-6 border-t border-white/10 grid grid-cols-3 gap-4 text-xs">
+          <div>
+            <p class="text-goldAccent font-semibold text-sm">77형 투명 OLED</p>
+            <p class="text-alabaster/60 mt-0.5">거실 공간 투과 설계</p>
           </div>
-
-          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-alabaster leading-[1.12] tracking-tight">
-            Art of <br class="hidden sm:block" />
-            <span class="italic text-goldBrush">Personal Space</span>
-          </h1>
-
-          <p class="text-lg sm:text-xl font-medium text-alabaster/95 leading-snug">
-            개인 공간의 예술적 확장
-          </p>
-
-          <p class="text-sm sm:text-base text-alabaster/75 leading-relaxed">
-            “전시장을 나오면 끝나는 감상 — 기술로 작품을 만나는 장소를 바꿀 수 있을까?”<br />
-            거실의 자연 채광과 저녁 조명, 가구 배치에 맞춰 전경과 배경이 살아 숨 쉬는 투명 화면 작품 연출 인테리어 서비스입니다.
-          </p>
-
-          <!-- Quick Hero Action Buttons -->
-          <div class="flex flex-wrap items-center gap-3 pt-2">
-            <a href="#simulator" class="px-6 py-3.5 rounded-xl bg-goldBrush text-charcoalWarm font-semibold text-sm hover:bg-goldLight transition shadow-lg">
-              시제품 A·B 비교 체험하기
-            </a>
-            <a href="#pricing" class="px-6 py-3.5 rounded-xl bg-emeraldDeep/70 border border-goldBrush/40 text-alabaster font-medium text-sm hover:bg-emeraldDeep transition">
-              항목별 견적 계산기
-            </a>
+          <div>
+            <p class="text-goldAccent font-semibold text-sm">전경·배경 분리</p>
+            <p class="text-alabaster/60 mt-0.5">깊이감 맞춤 모션</p>
           </div>
-
-          <!-- Core Metrics Pill Row -->
-          <div class="grid grid-cols-3 gap-3 pt-4 border-t border-alabaster/10">
-            <div>
-              <p class="text-goldBrush font-serif text-2xl sm:text-3xl font-semibold">15.84%</p>
-              <p class="text-[11px] sm:text-xs text-alabaster/60 mt-0.5">투명 디스플레이 CAGR</p>
-            </div>
-            <div>
-              <p class="text-goldBrush font-serif text-2xl sm:text-3xl font-semibold">77형</p>
-              <p class="text-[11px] sm:text-xs text-alabaster/60 mt-0.5">가정용 투명 OLED 상용화</p>
-            </div>
-            <div>
-              <p class="text-goldBrush font-serif text-2xl sm:text-3xl font-semibold">Layer</p>
-              <p class="text-[11px] sm:text-xs text-alabaster/60 mt-0.5">전경 고정 · 배경 깊이 연출</p>
-            </div>
+          <div>
+            <p class="text-goldAccent font-semibold text-sm">인테리어 일괄 시공</p>
+            <p class="text-alabaster/60 mt-0.5">리모델링 동시 설계</p>
           </div>
         </div>
+      </div>
 
-        <!-- Right Interactive Hero Visual -->
-        <div class="lg:col-span-7">
-          <div class="relative rounded-2xl overflow-hidden border border-goldBrush/30 shadow-2xl bg-charcoalCard">
-            <!-- Top Architectural Header Bar -->
-            <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-emeraldDark/95 border-b border-goldBrush/20">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-goldBrush/80"></span>
-                <span class="text-xs font-medium text-alabaster/80">거실 창가 · 투명 OLED 디스플레이 레이어 뷰</span>
-              </div>
-              <!-- Toggle Transparency vs Art Mode -->
-              <div class="inline-flex rounded-lg p-1 bg-charcoalWarm border border-alabaster/15">
-                <button id="heroModeArt" onclick="setHeroMode('art')" class="px-3 py-1 rounded-md text-xs font-medium bg-goldBrush text-charcoalWarm transition">
-                  작품 연출 ON
-                </button>
-                <button id="heroModeGlass" onclick="setHeroMode('glass')" class="px-3 py-1 rounded-md text-xs font-medium text-alabaster/70 hover:text-alabaster transition">
-                  투명 유리 OFF (거실 투과)
-                </button>
-              </div>
+      <!-- Interactive Hero Preview Frame -->
+      <div class="lg:col-span-7">
+        <div class="relative rounded-2xl overflow-hidden border border-goldAccent/30 shadow-2xl bg-[#192221]">
+          <!-- Top Bar -->
+          <div class="px-5 py-3 bg-charcoalWarm/90 border-b border-white/10 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span id="hero-status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span id="hero-status-text" class="text-xs text-alabaster/80">작품 연출 ON — 저녁 거실 모드</span>
             </div>
+            <div class="inline-flex rounded-full bg-white/10 p-0.5 text-xs">
+              <button id="hero-btn-on" onclick="setHeroMode(true)" class="px-3.5 py-1 rounded-full bg-goldAccent text-charcoalWarm font-semibold transition-all">
+                화면 ON
+              </button>
+              <button id="hero-btn-off" onclick="setHeroMode(false)" class="px-3.5 py-1 rounded-full text-alabaster/80 hover:text-white transition-all">
+                투명 OFF
+              </button>
+            </div>
+          </div>
 
-            <!-- Interactive Living Room + Transparent Display Stage -->
-            <div class="relative aspect-[16/10] w-full overflow-hidden select-none">
-              <!-- Layer 1: Architectural Living Room Background (Always visible through glass) -->
-              <svg viewBox="0 0 800 500" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
-                <defs>
-                  <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#263332" />
-                    <stop offset="100%" stop-color="#17201F" />
-                  </linearGradient>
-                  <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#2D2620" />
-                    <stop offset="100%" stop-color="#1B1612" />
-                  </linearGradient>
-                  <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#F5D08A" stop-opacity="0.45" />
-                    <stop offset="100%" stop-color="#F5D08A" stop-opacity="0" />
-                  </radialGradient>
-                </defs>
-                <!-- Room Back Wall & Floor -->
-                <rect width="800" height="360" fill="url(#wallGrad)" />
-                <rect y="360" width="800" height="140" fill="url(#floorGrad)" />
-                
-                <!-- Architectural Shelves & Books behind the glass -->
-                <rect x="60" y="90" width="160" height="240" rx="4" fill="#1C2625" stroke="#C5A059" stroke-opacity="0.2" />
-                <line x1="60" y1="150" x2="220" y2="150" stroke="#C5A059" stroke-opacity="0.25" stroke-width="2" />
-                <line x1="60" y1="210" x2="220" y2="210" stroke="#C5A059" stroke-opacity="0.25" stroke-width="2" />
-                <line x1="60" y1="270" x2="220" y2="270" stroke="#C5A059" stroke-opacity="0.25" stroke-width="2" />
-                <!-- Ceramic Vases on Shelf -->
-                <ellipse cx="110" cy="136" rx="12" ry="14" fill="#A68A56" opacity="0.7" />
-                <rect x="145" y="122" width="18" height="28" rx="4" fill="#5E7A77" opacity="0.7" />
-                <circle cx="105" cy="196" r="13" fill="#D8CFC0" opacity="0.55" />
+          <!-- Living Room + Transparent OLED Composite Scene -->
+          <div class="relative aspect-[16/10] w-full overflow-hidden select-none">
+            <!-- Background Living Room Wall, Window & Furniture (Always visible through transparent glass) -->
+            <svg viewBox="0 0 960 600" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2b3534" />
+                  <stop offset="100%" stop-color="#1b2221" />
+                </linearGradient>
+                <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3c332b" />
+                  <stop offset="100%" stop-color="#241e19" />
+                </linearGradient>
+                <linearGradient id="lampGlow" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffd996" stop-opacity="0.35" />
+                  <stop offset="100%" stop-color="#ffd996" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <!-- Room Back Wall & Wood Floor -->
+              <rect width="960" height="440" fill="url(#wallGrad)" />
+              <rect y="440" width="960" height="160" fill="url(#floorGrad)" />
+              <!-- Architectural Moulding -->
+              <rect x="60" y="50" width="840" height="350" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="2" />
+              <!-- Floor Lamp & Warm Light -->
+              <polygon points="810,150 720,440 900,440" fill="url(#lampGlow)" />
+              <line x1="810" y1="150" x2="810" y2="445" stroke="#c5a059" stroke-width="3" />
+              <ellipse cx="810" cy="445" rx="28" ry="6" fill="#8d723d" />
+              <path d="M782,155 L838,155 L826,115 L794,115 Z" fill="#f3dfb9" />
+              <!-- Designer Sofa Silhouette Behind Glass -->
+              <rect x="210" y="345" width="520" height="85" rx="18" fill="#464d4b" />
+              <rect x="225" y="310" width="490" height="55" rx="14" fill="#525a58" />
+              <rect x="195" y="335" width="32" height="95" rx="10" fill="#3a403f" />
+              <rect x="713" y="335" width="32" height="95" rx="10" fill="#3a403f" />
+              <!-- Low Marble Coffee Table -->
+              <ellipse cx="470" cy="485" rx="145" ry="22" fill="#d8d3c8" opacity="0.85" />
+              <rect x="370" y="485" width="8" height="42" fill="#2a2a2a" />
+              <rect x="562" y="485" width="8" height="42" fill="#2a2a2a" />
+              <!-- Potted Plant Left -->
+              <rect x="105" y="385" width="46" height="55" rx="6" fill="#8b6f56" />
+              <circle cx="128" cy="355" r="34" fill="#2e4a3e" />
+              <circle cx="110" cy="370" r="24" fill="#233b31" />
+              <circle cx="146" cy="368" r="22" fill="#38594b" />
+            </svg>
 
-                <!-- Right Side Architectural Plant & Warm Floor Lamp -->
-                <circle cx="690" cy="150" r="120" fill="url(#lampGlow)" />
-                <line x1="690" y1="145" x2="690" y2="375" stroke="#C5A059" stroke-width="3" />
-                <ellipse cx="690" cy="375" rx="22" ry="6" fill="#C5A059" opacity="0.7" />
-                <path d="M665 145 Q690 110 715 145 Z" fill="#F2DEC0" />
+            <!-- Transparent OLED Glass Frame -->
+            <div class="absolute inset-x-[12%] top-[9%] bottom-[21%] rounded-lg border border-goldAccent/60 shadow-[0_0_50px_rgba(0,0,0,0.65)] overflow-hidden transition-all duration-700"
+                 style="background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);">
 
-                <!-- Modern Lounge Chair & Credenza visible behind transparent screen -->
-                <rect x="250" y="295" width="300" height="58" rx="6" fill="#3B312B" stroke="#C5A059" stroke-opacity="0.25" />
-                <rect x="265" y="353" width="8" height="22" fill="#1A1614" />
-                <rect x="527" y="353" width="8" height="22" fill="#1A1614" />
-              </svg>
+              <!-- Art Layer (Fades out when OFF) -->
+              <div id="hero-art-layer" class="absolute inset-0 transition-opacity duration-700 opacity-90 mix-blend-screen">
+                <!-- Drifting Starry Night Sky -->
+                <svg viewBox="0 0 800 400" class="w-full h-full object-cover animate-sky-drift" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <radialGradient id="starSwirl1" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#f6d365" stop-opacity="0.95" />
+                      <stop offset="45%" stop-color="#4facfe" stop-opacity="0.55" />
+                      <stop offset="100%" stop-color="#0f2928" stop-opacity="0" />
+                    </radialGradient>
+                    <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#fff3b0" stop-opacity="1" />
+                      <stop offset="40%" stop-color="#f4a261" stop-opacity="0.6" />
+                      <stop offset="100%" stop-color="#1d3557" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+                  <rect width="800" height="400" fill="#102542" fill-opacity="0.55" />
+                  <!-- Swirling Brushstrokes -->
+                  <path d="M-40,150 Q180,60 360,150 T760,130" fill="none" stroke="#5ea8ff" stroke-width="26" stroke-linecap="round" opacity="0.45" />
+                  <path d="M20,210 Q240,120 440,210 T840,190" fill="none" stroke="#8ecae6" stroke-width="18" stroke-linecap="round" opacity="0.4" />
+                  <circle cx="290" cy="145" r="85" fill="url(#starSwirl1)" class="animate-twinkle" />
+                  <circle cx="480" cy="110" r="65" fill="url(#starSwirl1)" />
+                  <circle cx="665" cy="95" r="78" fill="url(#moonGlow)" />
+                  <circle cx="672" cy="92" r="24" fill="#ffe169" />
+                  <!-- Stars -->
+                  <circle cx="150" cy="80" r="5" fill="#fff3b0" />
+                  <circle cx="385" cy="70" r="4" fill="#fff3b0" />
+                  <circle cx="560" cy="165" r="5" fill="#fff3b0" />
+                </svg>
 
-              <!-- Layer 2: 77-inch Transparent OLED Glass Screen Overlay -->
-              <div id="heroOledScreen" class="absolute inset-x-[14%] top-[10%] bottom-[22%] rounded-xl glass-oled-frame overflow-hidden transition-all duration-700 border border-goldBrush/50">
-                <!-- Art Layer (Starry Night Parallax Preview) -->
-                <div id="heroArtContent" class="w-full h-full transition-opacity duration-700 opacity-90 relative">
-                  <canvas id="heroCanvas" class="w-full h-full block"></canvas>
-                  <!-- Subtle glass reflection sheen -->
-                  <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/15 pointer-events-none"></div>
-                </div>
-                <!-- Corner Label -->
-                <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-charcoalWarm/75 backdrop-blur-sm border border-goldBrush/30 text-[11px] text-alabaster/90 flex items-center gap-1.5">
-                  <span id="heroStatusDot" class="w-1.5 h-1.5 rounded-full bg-goldBrush"></span>
-                  <span id="heroStatusText">77" 투명 OLED · 야경 공간 연출 활성</span>
-                </div>
+                <!-- Fixed Foreground Cypress Tree Silhouette -->
+                <svg viewBox="0 0 800 400" class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="xMidYMid slice">
+                  <path d="M135,400 C130,310 142,210 162,115 C168,85 174,65 178,52 C183,68 189,92 195,125 C212,215 224,310 220,400 Z"
+                        fill="#0a1918" opacity="0.92" />
+                  <path d="M150,400 C148,320 158,230 175,130 C186,230 198,320 196,400 Z"
+                        fill="#143330" opacity="0.8" />
+                </svg>
               </div>
 
-              <!-- Foreground Sofa Silhouette -->
-              <div class="absolute bottom-0 inset-x-0 h-[18%] bg-gradient-to-t from-charcoalWarm via-charcoalWarm/95 to-transparent pointer-events-none flex items-end justify-center pb-3">
-                <span class="text-[11px] text-alabaster/50 tracking-wider">소파 시선 높이 · 가구 및 채광 맞춤 투과율 설계</span>
+              <!-- Subtle Glass Specular Reflection -->
+              <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent pointer-events-none"></div>
+              <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded bg-black/50 text-[11px] text-alabaster/80 backdrop-blur-sm">
+                77" Transparent OLED
               </div>
             </div>
           </div>
@@ -283,1107 +250,616 @@
     </div>
   </section>
 
-  <!-- 2. INTERACTIVE PROTOTYPE SIMULATOR (A안 vs B안 & TPO 시나리오) -->
-  <section id="simulator" class="py-20 sm:py-28 bg-emeraldDark border-y border-goldBrush/20 relative">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Section Heading -->
-      <div class="max-w-3xl mb-12">
-        <span class="text-goldBrush text-xs font-semibold tracking-widest uppercase">INTERACTIVE PROTOTYPE SIMULATOR</span>
-        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-alabaster mt-2">
-          거실 시제품 체험: <span class="text-goldBrush italic">A안 vs B안</span> &amp; TPO
+  <!-- Interactive Prototype Simulator Section -->
+  <section id="demo" class="py-24 bg-alabaster text-charcoalWarm">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="max-w-2xl">
+        <span class="text-xs font-semibold uppercase tracking-widest text-goldAccent">Interactive Simulator</span>
+        <h2 class="text-3xl sm:text-4xl font-bold mt-2 tracking-tight">
+          시제품 체험: 원화 감상(A) vs 공간 연출(B)
         </h2>
-        <p class="text-sm sm:text-base text-alabaster/75 mt-3 leading-relaxed">
-          쇼룸 검증에서 10가구가 직접 비교하는 두 가지 연출 방식과 하루의 시간대(아침·저녁·밤)에 따른 투명 화면 변화를 직접 조작해 보세요.
+        <p class="text-charcoalWarm/70 mt-3 text-base leading-relaxed">
+          쇼룸 시연과 동일한 조건으로 두 가지 감상 방식을 직접 전환해 보세요. 전경(나무)을 고정하고 뒤쪽 하늘만 천천히 움직여 거실의 깊이감을 살리는 B안 연출과 시간대별(TPO) 조명 변화를 체험할 수 있습니다.
         </p>
       </div>
 
-      <!-- Main Simulator Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        
-        <!-- Left: Interactive Living Room Canvas (7 cols) -->
-        <div class="lg:col-span-7 space-y-4">
-          <div id="simRoomContainer" class="relative rounded-2xl overflow-hidden border border-goldBrush/30 shadow-2xl aspect-[16/10] room-transition bg-[#1B2625]">
-            <!-- Living Room Canvas (renders room lighting, furniture behind glass, transparent OLED art layers, and foreground sofa) -->
-            <canvas id="prototypeCanvas" class="w-full h-full block"></canvas>
-
-            <!-- Live Overlay Telemetry Badges -->
-            <div class="absolute top-4 left-4 flex flex-wrap gap-2 pointer-events-none">
-              <span id="badgeMode" class="px-3 py-1 rounded-full text-xs font-medium bg-charcoalWarm/80 backdrop-blur-md border border-goldBrush/40 text-goldBrush">
-                B안 · 공간 연출 (전경 고정 · 배경 이동)
+      <div class="mt-10 grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Main Interactive Viewport (8 cols) -->
+        <div class="lg:col-span-8 bg-charcoalWarm rounded-2xl overflow-hidden shadow-2xl border border-charcoalWarm/15">
+          <!-- Simulator Top Status Header -->
+          <div class="px-6 py-4 bg-[#181818] border-b border-white/10 flex flex-wrap items-center justify-between gap-4 text-alabaster">
+            <div class="flex items-center gap-3">
+              <span id="sim-mode-badge" class="px-3 py-1 rounded-full bg-goldAccent text-charcoalWarm text-xs font-bold">
+                B안 · 공간 연출 (깊이감 모션)
               </span>
-              <span id="badgeTpo" class="px-3 py-1 rounded-full text-xs font-medium bg-emeraldDeep/85 backdrop-blur-md border border-alabaster/20 text-alabaster">
-                저녁 · 소파 휴식
-              </span>
+              <span id="sim-tpo-label" class="text-xs text-alabaster/70">저녁 · 소파 휴식 모드</span>
             </div>
-
-            <!-- Bottom Status Bar -->
-            <div class="absolute bottom-3 inset-x-4 flex items-center justify-between text-[11px] text-alabaster/80 bg-charcoalWarm/75 backdrop-blur-md px-3.5 py-2 rounded-xl border border-alabaster/10">
-              <span id="simDescription">나무(전경)는 고정되고 뒤쪽 밤하늘만 천천히 이동해 거실에 깊이감을 더합니다.</span>
-              <span id="simBrightnessLabel" class="font-mono text-goldBrush shrink-0 ml-2">밝기 80%</span>
+            <div class="text-xs text-alabaster/60">
+              밝기 <span id="sim-brightness-val" class="text-goldAccent font-semibold">80%</span> ·
+              투과율 <span id="sim-trans-val" class="text-goldAccent font-semibold">45%</span>
             </div>
           </div>
 
-          <!-- Quick Comparison Callout Cards -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div id="cardInfoA" class="p-4 rounded-xl border border-alabaster/10 bg-charcoalCard/60 transition">
-              <div class="flex items-center justify-between mb-1.5">
-                <span class="text-xs font-semibold text-alabaster/70">A안 · 원화 감상</span>
-                <span class="text-[11px] px-2 py-0.5 rounded bg-alabaster/10 text-alabaster/70">정지 화면</span>
-              </div>
-              <p class="text-xs text-alabaster/65 leading-relaxed">
-                야경 작품을 정지 화면 1장으로 표시합니다. 기존 액자나 아트 TV와 유사한 평면적 감상 방식을 제공합니다.
-              </p>
-            </div>
+          <!-- Simulated Living Room Stage -->
+          <div id="sim-room-bg" class="relative aspect-[16/10] w-full overflow-hidden transition-colors duration-700 bg-[#1e2423]">
+            <!-- Living Room Ambient Lighting & Interior (Behind the Transparent Screen) -->
+            <svg viewBox="0 0 960 600" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+              <!-- Daylight Window Glow (Visible in Morning preset) -->
+              <rect id="sim-daylight-overlay" width="960" height="600" fill="#e9e4d8" opacity="0" class="transition-opacity duration-700" />
+              <!-- Wall Texture & Bookshelf Behind Display -->
+              <rect x="130" y="90" width="700" height="330" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2" />
+              <!-- Art Object / Vase on Console Table Behind Glass -->
+              <rect x="260" y="375" width="440" height="16" rx="4" fill="#5e4b3c" />
+              <rect x="295" y="391" width="12" height="65" fill="#3b2f26" />
+              <rect x="653" y="391" width="12" height="65" fill="#3b2f26" />
+              <!-- Ceramic Vase Behind Glass (Demonstrates transparency!) -->
+              <path d="M565,375 C555,350 558,325 572,312 L588,312 C602,325 605,350 595,375 Z" fill="#d9cfc1" opacity="0.85" />
+              <path d="M580,312 Q595,280 612,265 M580,312 Q565,285 552,272" stroke="#6c8c74" stroke-width="3" fill="none" />
+              <!-- Sofa Foreground -->
+              <rect x="170" y="435" width="620" height="110" rx="22" fill="#343a39" />
+              <rect x="190" y="405" width="580" height="55" rx="14" fill="#424a48" />
+              <!-- Warm Stand Lamp -->
+              <circle cx="835" cy="180" r="95" fill="#ffcf7d" opacity="0.16" />
+              <line x1="835" y1="180" x2="835" y2="520" stroke="#c5a059" stroke-width="3" />
+              <path d="M808,185 L862,185 L850,145 L820,145 Z" fill="#f7e3bc" />
+            </svg>
 
-            <div id="cardInfoB" class="p-4 rounded-xl border border-goldBrush/40 bg-emeraldDeep/40 transition">
-              <div class="flex items-center justify-between mb-1.5">
-                <span class="text-xs font-semibold text-goldBrush">B안 · 공간 연출 (시제품)</span>
-                <span class="text-[11px] px-2 py-0.5 rounded bg-goldBrush/20 text-goldBrush">깊이감 레이어</span>
+            <!-- Transparent Display Panel -->
+            <div class="absolute inset-x-[13%] top-[10%] bottom-[22%] rounded-xl border-2 border-goldAccent/70 shadow-2xl overflow-hidden">
+              <!-- Dark Tint Backing controlled by Transparency Slider -->
+              <div id="sim-glass-backing" class="absolute inset-0 bg-[#0b1514] transition-opacity duration-300" style="opacity: 0.55;"></div>
+
+              <!-- Artwork Layer -->
+              <div id="sim-artwork-container" class="absolute inset-0 transition-opacity duration-500" style="opacity: 0.8;">
+                <!-- Background Sky Layer (Moves in B mode, Static in A mode) -->
+                <svg id="sim-sky-layer" viewBox="0 0 800 400" class="w-full h-full object-cover animate-sky-drift" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <radialGradient id="simSwirl" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#ffd166" stop-opacity="0.95" />
+                      <stop offset="50%" stop-color="#3a86ff" stop-opacity="0.55" />
+                      <stop offset="100%" stop-color="#0f2928" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+                  <rect width="800" height="400" fill="#0d1f3a" fill-opacity="0.65" />
+                  <!-- Van Gogh Style Swirls -->
+                  <path d="M-30,140 Q190,40 390,140 T810,120" fill="none" stroke="#4ea8de" stroke-width="28" stroke-linecap="round" opacity="0.55" />
+                  <path d="M10,205 Q230,115 450,205 T850,185" fill="none" stroke="#90e0ef" stroke-width="18" stroke-linecap="round" opacity="0.45" />
+                  <path d="M240,135 C240,90 310,90 310,135 C310,180 225,180 225,135" fill="none" stroke="#ffd166" stroke-width="8" stroke-linecap="round" opacity="0.7" />
+                  <circle cx="275" cy="135" r="85" fill="url(#simSwirl)" />
+                  <circle cx="490" cy="105" r="65" fill="url(#simSwirl)" />
+                  <!-- Crescent Moon -->
+                  <circle cx="670" cy="92" r="34" fill="#ffb703" opacity="0.85" />
+                  <circle cx="658" cy="86" r="26" fill="#13294b" />
+                  <!-- Distant Hills -->
+                  <path d="M0,330 Q220,285 450,325 T800,310 L800,400 L0,400 Z" fill="#132a46" opacity="0.85" />
+                </svg>
+
+                <!-- Foreground Tree Layer (Always Fixed for Depth) -->
+                <svg viewBox="0 0 800 400" class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="xMidYMid slice">
+                  <path d="M130,400 C125,305 138,205 160,105 C166,75 172,55 177,42 C182,58 188,85 195,120 C214,210 226,305 222,400 Z"
+                        fill="#091615" />
+                  <path d="M148,400 C145,315 156,225 175,122 C187,225 198,315 196,400 Z"
+                        fill="#153532" opacity="0.85" />
+                </svg>
               </div>
-              <p class="text-xs text-alabaster/80 leading-relaxed">
-                전경의 나무는 고정하고 뒤쪽 하늘만 천천히 움직여, 투명 화면 너머 실제 거실 가구와 자연스럽게 어우러집니다.
-              </p>
+
+              <!-- Glass Edge Highlight -->
+              <div class="absolute inset-0 bg-gradient-to-br from-white/15 via-transparent to-transparent pointer-events-none"></div>
             </div>
           </div>
         </div>
 
-        <!-- Right: Control Console (5 cols) -->
-        <div class="lg:col-span-5 glass-panel rounded-2xl p-6 space-y-6">
-          
-          <!-- Control 1: A안 vs B안 연출 모드 전환 -->
-          <div>
-            <label class="block text-xs font-semibold text-goldBrush uppercase tracking-wider mb-3">
-              01. 연출 모드 전환 (Slide 10 시제품 비교)
-            </label>
-            <div class="grid grid-cols-2 gap-3">
-              <button id="btnModeA" onclick="setSimVersion('A')" class="p-3.5 rounded-xl border border-alabaster/20 bg-charcoalWarm/60 text-left hover:border-goldBrush/50 transition">
-                <div class="text-sm font-semibold text-alabaster">A안 · 원화 감상</div>
-                <div class="text-[11px] text-alabaster/60 mt-1">정지 화면 1장 표시</div>
+        <!-- Control Panel (4 cols) -->
+        <div class="lg:col-span-4 space-y-5">
+          <!-- 1. A/B Mode Switch -->
+          <div class="bg-white p-6 rounded-2xl shadow-sm border border-charcoalWarm/10">
+            <h3 class="text-sm font-bold text-charcoalWarm flex items-center justify-between">
+              <span>1. 감상 연출 방식 선택</span>
+              <span class="text-xs font-normal text-goldAccent">핵심 시연</span>
+            </h3>
+            <div class="grid grid-cols-2 gap-3 mt-4">
+              <button id="btn-mode-a" onclick="setVersion('A')"
+                      class="p-3.5 rounded-xl border text-left transition-all border-charcoalWarm/15 hover:border-goldAccent">
+                <div class="text-xs font-semibold text-charcoalWarm/60">A안 · 원화 감상</div>
+                <div class="text-sm font-bold mt-1">정지 화면 1장</div>
+                <p class="text-[11px] text-charcoalWarm/60 mt-1">기존 액자·아트 TV와 동일한 정지 감상</p>
               </button>
-              <button id="btnModeB" onclick="setSimVersion('B')" class="p-3.5 rounded-xl border-2 border-goldBrush bg-emeraldDeep/80 text-left shadow-gold-glow transition">
-                <div class="text-sm font-semibold text-goldBrush">B안 · 공간 연출</div>
-                <div class="text-[11px] text-alabaster/85 mt-1">나무 고정 · 하늘 이동</div>
-              </button>
-            </div>
-          </div>
-
-          <!-- Control 2: 시간대별 TPO 프리셋 -->
-          <div>
-            <label class="block text-xs font-semibold text-goldBrush uppercase tracking-wider mb-3">
-              02. 하루 시간대별 TPO 프리셋 (Slide 09)
-            </label>
-            <div class="space-y-2.5">
-              <button id="btnTpoMorning" onclick="setTpoPreset('morning')" class="w-full p-3 rounded-xl border border-alabaster/15 bg-charcoalWarm/50 hover:border-goldBrush/40 transition flex items-center justify-between text-left">
-                <div>
-                  <div class="text-sm font-medium text-alabaster">☀️ 아침 · 외출 준비</div>
-                  <div class="text-xs text-alabaster/60">작품 OFF, 투명 상태 유지 — 뒤쪽 가구·거실 그대로</div>
-                </div>
-                <span class="text-[11px] text-alabaster/50 font-mono">OFF</span>
-              </button>
-
-              <button id="btnTpoEvening" onclick="setTpoPreset('evening')" class="w-full p-3 rounded-xl border border-goldBrush bg-emeraldDeep/80 transition flex items-center justify-between text-left">
-                <div>
-                  <div class="text-sm font-medium text-goldBrush">🌆 저녁 · 소파 휴식</div>
-                  <div class="text-xs text-alabaster/80">야경 ON — 나무 고정, 뒤쪽 하늘만 천천히 이동</div>
-                </div>
-                <span class="text-[11px] text-goldBrush font-mono">80%</span>
-              </button>
-
-              <button id="btnTpoNight" onclick="setTpoPreset('night')" class="w-full p-3 rounded-xl border border-alabaster/15 bg-charcoalWarm/50 hover:border-goldBrush/40 transition flex items-center justify-between text-left">
-                <div>
-                  <div class="text-sm font-medium text-alabaster">🌙 밤 · 취침 전</div>
-                  <div class="text-xs text-alabaster/60">움직임 정지 · 밝기 낮춤 — 저장 설정 다음 날 호출</div>
-                </div>
-                <span class="text-[11px] text-alabaster/50 font-mono">25%</span>
+              <button id="btn-mode-b" onclick="setVersion('B')"
+                      class="p-3.5 rounded-xl border text-left transition-all border-goldAccent bg-emeraldDeep text-alabaster shadow-md">
+                <div class="text-xs font-semibold text-goldAccent">B안 · 공간 연출</div>
+                <div class="text-sm font-bold mt-1">전경·배경 분리</div>
+                <p class="text-[11px] text-alabaster/75 mt-1">나무 고정 · 밤하늘만 천천히 이동</p>
               </button>
             </div>
           </div>
 
-          <!-- Control 3: 세부 조작 (밝기 슬라이더, 재생/정지, 배경 가구 투과 확인) -->
-          <div class="pt-4 border-t border-alabaster/15 space-y-4">
-            <label class="block text-xs font-semibold text-goldBrush uppercase tracking-wider">
-              03. 세부 연출 조작 (밝기 · 움직임 · 투명도)
-            </label>
+          <!-- 2. TPO Daily Routine Presets -->
+          <div class="bg-white p-6 rounded-2xl shadow-sm border border-charcoalWarm/10">
+            <h3 class="text-sm font-bold text-charcoalWarm">2. 시간대별 거실 모드 (TPO)</h3>
+            <div class="space-y-2.5 mt-4">
+              <button onclick="applyTPO('morning')" id="tpo-morning"
+                      class="w-full p-3 rounded-xl border border-charcoalWarm/15 hover:border-goldAccent flex items-center justify-between text-left transition-all">
+                <div>
+                  <div class="text-sm font-semibold">아침 · 외출 준비</div>
+                  <div class="text-xs text-charcoalWarm/60">작품 OFF, 투명 유리 상태로 거실 그대로 유지</div>
+                </div>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded bg-alabaster text-charcoalWarm/70">OFF</span>
+              </button>
 
-            <!-- Brightness Slider -->
+              <button onclick="applyTPO('evening')" id="tpo-evening"
+                      class="w-full p-3 rounded-xl border border-goldAccent bg-goldAccent/10 flex items-center justify-between text-left transition-all">
+                <div>
+                  <div class="text-sm font-semibold">저녁 · 소파 휴식</div>
+                  <div class="text-xs text-charcoalWarm/70">야경 ON — 나무 고정, 뒤쪽 하늘 천천히 이동</div>
+                </div>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded bg-goldAccent text-charcoalWarm">80% ON</span>
+              </button>
+
+              <button onclick="applyTPO('night')" id="tpo-night"
+                      class="w-full p-3 rounded-xl border border-charcoalWarm/15 hover:border-goldAccent flex items-center justify-between text-left transition-all">
+                <div>
+                  <div class="text-sm font-semibold">밤 · 취침 전</div>
+                  <div class="text-xs text-charcoalWarm/60">움직임 정지 · 눈이 편안한 은은한 조도</div>
+                </div>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded bg-alabaster text-charcoalWarm/70">25% 정지</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. Fine-tuning Controls -->
+          <div class="bg-white p-6 rounded-2xl shadow-sm border border-charcoalWarm/10 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-charcoalWarm">3. 실시간 세부 조절</h3>
+              <button id="btn-play-toggle" onclick="toggleMotion()"
+                      class="px-3 py-1 rounded-full bg-charcoalWarm text-alabaster text-xs font-medium hover:bg-emeraldDeep transition-colors">
+                일시정지
+              </button>
+            </div>
+
             <div>
               <div class="flex justify-between text-xs mb-1.5">
-                <span class="text-alabaster/80">화면 밝기 및 발광 강도</span>
-                <span id="brightnessValText" class="text-goldBrush font-mono">80%</span>
+                <span class="text-charcoalWarm/70">작품 밝기</span>
+                <span id="label-brightness" class="font-semibold">80%</span>
               </div>
-              <input id="brightnessSlider" type="range" min="0" max="100" value="80" oninput="updateBrightness(this.value)" class="w-full" />
+              <input id="slider-brightness" type="range" min="0" max="100" value="80" oninput="updateBrightness(this.value)" class="w-full cursor-pointer" />
             </div>
 
-            <!-- Play/Pause & Transparency Inspector -->
-            <div class="grid grid-cols-2 gap-3 pt-1">
-              <button id="btnPlayPause" onclick="togglePlayPause()" class="py-2.5 px-3 rounded-xl bg-charcoalWarm border border-alabaster/20 hover:border-goldBrush text-xs font-medium text-alabaster flex items-center justify-center gap-2 transition">
-                <span id="playPauseIcon">⏸</span>
-                <span id="playPauseText">하늘 움직임 일시정지</span>
-              </button>
-
-              <button id="btnXray" onclick="toggleTransparencyBoost()" class="py-2.5 px-3 rounded-xl bg-charcoalWarm border border-alabaster/20 hover:border-goldBrush text-xs font-medium text-alabaster flex items-center justify-center gap-2 transition">
-                <span>🪟</span>
-                <span id="xrayText">배경 가구 비침 강조</span>
-              </button>
+            <div>
+              <div class="flex justify-between text-xs mb-1.5">
+                <span class="text-charcoalWarm/70">뒤쪽 거실 가구 투과율</span>
+                <span id="label-transparency" class="font-semibold">45%</span>
+              </div>
+              <input id="slider-transparency" type="range" min="15" max="90" value="45" oninput="updateTransparency(this.value)" class="w-full cursor-pointer" />
             </div>
           </div>
-
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. BRAND VALUE & MARKET INSIGHT (발견 · 정의) -->
-  <section id="insights" class="py-20 sm:py-28 bg-charcoalWarm relative">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- Quote Banner -->
-      <div class="rounded-3xl p-8 sm:p-12 bg-gradient-to-br from-emeraldDeep via-emeraldDark to-charcoalCard border border-goldBrush/30 mb-16 relative overflow-hidden">
-        <div class="max-w-3xl relative z-10">
-          <span class="text-goldBrush text-xs font-semibold tracking-widest uppercase">BRAND ORIGIN &amp; ARCHETYPE · 마술사(확장 · 상상 · 구현)</span>
-          <h2 class="font-serif text-2xl sm:text-4xl text-alabaster mt-3 leading-snug">
-            “그림 속에 들어가 숨 쉬고 느끼고 싶다”
-          </h2>
-          <p class="text-sm sm:text-base text-alabaster/80 mt-4 leading-relaxed">
-            전시장을 나서면 멈추던 예술적 감상을 가장 사적인 공간인 거실로 확장합니다. 
-            단순히 벽면에 걸리는 액자를 넘어, 소파 위치와 조명에 맞춰 작품의 전경과 배경이 공간과 호흡하는 새로운 인테리어 경험을 제안합니다.
-          </p>
+  <!-- Service Experience Highlights -->
+  <section id="experience" class="py-20 bg-emeraldDeep text-alabaster">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-10">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-goldAccent">Tailored Spatial Art</span>
+          <h2 class="text-3xl sm:text-4xl font-bold mt-2">거실에 맞춘 3단계 맞춤형 설치 프로세스</h2>
         </div>
-      </div>
-
-      <!-- Research & PEST/STP Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-        <!-- Card 1 -->
-        <div class="p-6 sm:p-8 rounded-2xl bg-charcoalCard border border-alabaster/10 hover:border-goldBrush/40 transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-xs text-goldBrush mb-4">
-              <span>MARKET RESEARCH 01</span>
-              <span>Mordor Intelligence</span>
-            </div>
-            <div class="font-serif text-4xl sm:text-5xl text-alabaster font-semibold mb-2">15.84%</div>
-            <h3 class="text-base font-semibold text-alabaster mb-2">투명 디스플레이 연평균 성장률</h3>
-            <p class="text-xs sm:text-sm text-alabaster/70 leading-relaxed">
-              2026~2031년 투명 디스플레이 시장의 높은 성장 전망과 함께, LG전자 77형 투명 OLED TV(T-Objet 모드)의 가정용 상용화로 주거 공간 도입 기반이 마련되었습니다.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-alabaster/10 text-[11px] text-alabaster/50">
-            * 거실 리모델링을 앞둔 미술 애호 자가 가구 타겟
-          </div>
-        </div>
-
-        <!-- Card 2 -->
-        <div class="p-6 sm:p-8 rounded-2xl bg-charcoalCard border border-alabaster/10 hover:border-goldBrush/40 transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-xs text-goldBrush mb-4">
-              <span>RESEARCH 02 · PLOS ONE (2025)</span>
-              <span>Foster 외</span>
-            </div>
-            <div class="font-serif text-4xl sm:text-5xl text-alabaster font-semibold mb-2">68편</div>
-            <h3 class="text-base font-semibold text-alabaster mb-2">시각예술 감상의 심리적 휴식 효과</h3>
-            <p class="text-xs sm:text-sm text-alabaster/70 leading-relaxed">
-              동료심사 논문 35편 포함 총 68편의 문헌 분석 결과, 시각예술 감상은 기분 개선과 스트레스 주의 환기에 긍정적 영향을 미칩니다. 거실에 가장 편안한 밝기와 움직임 속도를 직접 검증합니다.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-alabaster/10 text-[11px] text-alabaster/50">
-            * 가족 구성원별 선호 밝기 및 작품 커스텀 전환 지원
-          </div>
-        </div>
-
-        <!-- Card 3 -->
-        <div class="p-6 sm:p-8 rounded-2xl bg-charcoalCard border border-alabaster/10 hover:border-goldBrush/40 transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-xs text-goldBrush mb-4">
-              <span>CURATION &amp; RIGHTS</span>
-              <span>The Met CC0</span>
-            </div>
-            <div class="font-serif text-4xl sm:text-5xl text-alabaster font-semibold mb-2">CC0 + AI</div>
-            <h3 class="text-base font-semibold text-alabaster mb-2">명화 아카이브 &amp; 층 분리 연출</h3>
-            <p class="text-xs sm:text-sm text-alabaster/70 leading-relaxed">
-              메트로폴리탄 미술관(The Met)의 CC0 공개 소장품 및 검증된 작가의 작품을 전경과 배경으로 분리하여, 낮 채광과 밤 조명에서도 선명한 윤곽과 깊이감을 구현합니다.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-alabaster/10 text-[11px] text-alabaster/50">
-            * 작품별 원본 출처·편집·배포 권리 투명 기록 관리
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- 4. TRANSPARENT PRICING & PACKAGES (비즈니스 모델 & 항목별 견적 시뮬레이터) -->
-  <section id="pricing" class="py-20 sm:py-28 bg-alabaster text-charcoalWarm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="max-w-3xl mb-12">
-        <span class="text-emeraldDeep text-xs font-bold tracking-widest uppercase">TRANSPARENT PRICING &amp; BUSINESS MODEL (SLIDE 11–12)</span>
-        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-charcoalWarm mt-2">
-          기기 · 시공 · 콘텐츠 <span class="italic text-emeraldDeep">항목별 투명 견적</span>
-        </h2>
-        <p class="text-sm sm:text-base text-charcoalWarm/75 mt-3 leading-relaxed">
-          고가 디스플레이 도입의 부담을 덜어드리기 위해 기기 조달, 현장 시공·세팅, 작품 콘텐츠 비용을 투명하게 분리하여 제시합니다. 거실 인테리어 공사 시 설치 위치까지 한 번에 결정하세요.
+        <p class="text-alabaster/75 text-sm max-w-md">
+          단순히 화면을 벽에 거는 것이 아니라, 거실의 채광 방향·소파 거리·조명 색온도를 함께 분석해 가장 편안한 작품 환경을 설계합니다.
         </p>
       </div>
 
-      <!-- 3 Tier Business Model Cards -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-14">
-        <!-- Package 1 -->
-        <div class="rounded-2xl p-7 bg-white border border-charcoalWarm/10 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="inline-block px-3 py-1 rounded-full bg-emeraldDeep/10 text-emeraldDeep text-xs font-semibold mb-4">
-              거실 설치 계약 시 1회
-            </div>
-            <h3 class="text-xl font-bold text-charcoalWarm">기본 설치 패키지</h3>
-            <p class="text-xs text-charcoalWarm/65 mt-1">투명 화면 설치 + 기본 야경 콘텐츠 + 조도·가구 세팅</p>
-            <div class="mt-5 pb-5 border-b border-charcoalWarm/10">
-              <span class="text-xs text-charcoalWarm/60 block">기기 조달 · 시공·세팅 · 기본 작품 포함</span>
-              <span class="font-serif text-3xl font-bold text-emeraldDeep">항목별 분리 견적</span>
-            </div>
-            <ul class="mt-5 space-y-2.5 text-xs sm:text-sm text-charcoalWarm/80">
-              <li class="flex items-start gap-2"><span class="text-emeraldDeep font-bold">✓</span> 인테리어 업체 제휴 현장 배선·매립 시공</li>
-              <li class="flex items-start gap-2"><span class="text-emeraldDeep font-bold">✓</span> 소파 시선 높이 및 거실 조명 밝기 캘리브레이션</li>
-              <li class="flex items-start gap-2"><span class="text-emeraldDeep font-bold">✓</span> 기본 공간 연출 야경 작품 1점 영구 제공</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Package 2 -->
-        <div class="rounded-2xl p-7 bg-emeraldDeep text-alabaster border-2 border-goldBrush shadow-xl flex flex-col justify-between">
-          <div>
-            <div class="inline-block px-3 py-1 rounded-full bg-goldBrush text-charcoalWarm text-xs font-bold mb-4">
-              설치 후 온라인 선택
-            </div>
-            <h3 class="text-xl font-bold text-alabaster">추가 작품 건별 / 컬렉션</h3>
-            <p class="text-xs text-alabaster/75 mt-1">The Met CC0 명화 및 전경·배경 층 분리 작품</p>
-            <div class="mt-5 pb-5 border-b border-alabaster/15">
-              <span class="text-xs text-alabaster/70 block">작품별 사용료 · 배포 비용</span>
-              <span class="font-serif text-3xl font-bold text-goldBrush">건별 ₩150,000 ~</span>
-            </div>
-            <ul class="mt-5 space-y-2.5 text-xs sm:text-sm text-alabaster/85">
-              <li class="flex items-start gap-2"><span class="text-goldBrush font-bold">✓</span> 계절·무드에 맞춰 온라인 아카이브에서 즉시 추가</li>
-              <li class="flex items-start gap-2"><span class="text-goldBrush font-bold">✓</span> 전경(사물)·배경(하늘/풍경) 레이어 모션 적용</li>
-              <li class="flex items-start gap-2"><span class="text-goldBrush font-bold">✓</span> 가족 구성원별 선호 장면 프리셋 저장</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Package 3 -->
-        <div class="rounded-2xl p-7 bg-white border border-charcoalWarm/10 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="inline-block px-3 py-1 rounded-full bg-charcoalWarm/10 text-charcoalWarm text-xs font-semibold mb-4">
-              별도 장면 · 현장 조정 의뢰 시
-            </div>
-            <h3 class="text-xl font-bold text-charcoalWarm">맞춤 연출 비스포크</h3>
-            <p class="text-xs text-charcoalWarm/65 mt-1">개인 소장 작품 층 분리 및 거실 리모델링 맞춤 조율</p>
-            <div class="mt-5 pb-5 border-b border-charcoalWarm/10">
-              <span class="text-xs text-charcoalWarm/60 block">디자인 작업 시간 · 현장 출장·조정 비용</span>
-              <span class="font-serif text-3xl font-bold text-emeraldDeep">맞춤 산출</span>
-            </div>
-            <ul class="mt-5 space-y-2.5 text-xs sm:text-sm text-charcoalWarm/80">
-              <li class="flex items-start gap-2"><span class="text-emeraldDeep font-bold">✓</span> 고객 요청 명화·사진의 전경/배경 전용 레이어 제작</li>
-              <li class="flex items-start gap-2"><span class="text-emeraldDeep font-bold">✓</span> 낮 채광 반사율 및 야간 색온도 정밀 현장 튜닝</li>
-              <li class="flex items-start gap-2"><span class="text-emeraldDeep font-bold">✓</span> 리모델링 전 AR 설치 위치 사전 시뮬레이션</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- Interactive Itemized Quote Calculator -->
-      <div class="rounded-3xl bg-white border border-charcoalWarm/15 p-6 sm:p-10 shadow-lg">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-charcoalWarm/10">
-          <div>
-            <h3 class="text-xl sm:text-2xl font-bold text-charcoalWarm">예상 견적 항목별 시뮬레이터</h3>
-            <p class="text-xs sm:text-sm text-charcoalWarm/65 mt-1">결제 전 기기 조달비, 시공·세팅비, 추가 작품 비용을 항목별로 투명하게 비교해 보세요.</p>
-          </div>
-          <span class="text-xs px-3 py-1.5 rounded-lg bg-alabaster text-charcoalWarm/70 font-medium">
-            * 쇼룸 체험 고객 대상 상세 견적서 발급
-          </span>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6">
-          <!-- Options (7 cols) -->
-          <div class="lg:col-span-7 space-y-6">
-            <!-- Step 1: Display & Installation Option -->
-            <div>
-              <label class="block text-xs font-bold text-emeraldDeep uppercase tracking-wider mb-2.5">1. 투명 화면 디스플레이 및 시공 방식</label>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <button type="button" id="optInstallStandard" onclick="selectInstallType('stand')" class="p-4 rounded-xl border-2 border-emeraldDeep bg-emeraldDeep/5 text-left transition">
-                  <div class="font-bold text-sm text-charcoalWarm">77형 투명 OLED 스탠드/파티션형</div>
-                  <div class="text-xs text-charcoalWarm/65 mt-1">거실 공간 분리 · 기본 배선 세팅 포함</div>
-                </button>
-                <button type="button" id="optInstallBuiltIn" onclick="selectInstallType('builtin')" class="p-4 rounded-xl border border-charcoalWarm/20 bg-white text-left hover:border-emeraldDeep/50 transition">
-                  <div class="font-bold text-sm text-charcoalWarm">77형 거실 월(Wall) 인테리어 매립형</div>
-                  <div class="text-xs text-charcoalWarm/65 mt-1">리모델링 제휴 목공·조명 연동 시공</div>
-                </button>
-              </div>
-            </div>
-
-            <!-- Step 2: Extra Artworks Slider -->
-            <div>
-              <div class="flex justify-between text-xs font-bold text-emeraldDeep uppercase tracking-wider mb-2">
-                <span>2. 추가 공간 연출 작품 수량 (기본 야경 1점 외)</span>
-                <span id="extraArtCountLabel" class="text-sm font-mono">2점 추가</span>
-              </div>
-              <input id="extraArtSlider" type="range" min="0" max="6" value="2" oninput="updateQuote()" class="w-full" />
-              <div class="flex justify-between text-[11px] text-charcoalWarm/50 mt-1">
-                <span>0점 (기본 1점만)</span>
-                <span>3점</span>
-                <span>6점 (사계절 컬렉션)</span>
-              </div>
-            </div>
-
-            <!-- Step 3: Custom Layer Production Checkbox -->
-            <div class="flex items-center justify-between p-4 rounded-xl bg-alabaster/70 border border-charcoalWarm/10">
-              <div>
-                <div class="text-sm font-semibold text-charcoalWarm">맞춤 장면 층 분리 및 현장 조도 정밀 튜닝 추가</div>
-                <div class="text-xs text-charcoalWarm/65">원하는 명화/풍경의 전경·배경 모션 커스텀 제작</div>
-              </div>
-              <input id="customTuneCheck" type="checkbox" onchange="updateQuote()" class="w-5 h-5 accent-emeraldDeep rounded cursor-pointer" />
-            </div>
-          </div>
-
-          <!-- Breakdown Receipt (5 cols) -->
-          <div class="lg:col-span-5 rounded-2xl bg-charcoalWarm text-alabaster p-6 flex flex-col justify-between">
-            <div>
-              <div class="text-xs text-goldBrush font-semibold uppercase tracking-wider mb-4">항목별 분리 견적 내역</div>
-              <div class="space-y-3 text-sm">
-                <div class="flex justify-between py-2 border-b border-alabaster/10">
-                  <span class="text-alabaster/75">① 기기 조달 (77형 투명 OLED)</span>
-                  <span id="costDevice" class="font-mono">₩42,000,000</span>
-                </div>
-                <div class="flex justify-between py-2 border-b border-alabaster/10">
-                  <span class="text-alabaster/75">② 현장 시공 · 조도/가구 세팅</span>
-                  <span id="costInstall" class="font-mono">₩2,500,000</span>
-                </div>
-                <div class="flex justify-between py-2 border-b border-alabaster/10">
-                  <span class="text-alabaster/75">③ 기본 야경 공간 연출 패키지</span>
-                  <span class="font-mono text-goldBrush">기본 포함</span>
-                </div>
-                <div class="flex justify-between py-2 border-b border-alabaster/10">
-                  <span id="labelExtraArt" class="text-alabaster/75">④ 추가 작품 (2점 × ₩180,000)</span>
-                  <span id="costExtraArt" class="font-mono">₩360,000</span>
-                </div>
-                <div id="rowCustomTune" class="hidden flex justify-between py-2 border-b border-alabaster/10">
-                  <span class="text-alabaster/75">⑤ 맞춤 장면 층 분리 · 현장 조정</span>
-                  <span class="font-mono">₩650,000</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="mt-6 pt-4 border-t border-goldBrush/30">
-              <div class="flex items-baseline justify-between">
-                <span class="text-xs text-alabaster/70">예상 총 견적 합계 (VAT 별도)</span>
-                <span id="costTotal" class="font-serif text-3xl font-bold text-goldBrush">₩44,860,000</span>
-              </div>
-              <a href="#showroom" class="mt-4 block w-full py-3 rounded-xl bg-goldBrush text-charcoalWarm text-center text-sm font-bold hover:bg-goldLight transition">
-                이 구성으로 쇼룸 체험 및 상담 신청하기
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- 5. SHOWROOM EXPERIENCE & CONSULTATION BOOKING (쇼룸 검증 체험 및 상담 신청) -->
-  <section id="showroom" class="py-20 sm:py-28 bg-emeraldDark border-t border-goldBrush/20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        
-        <!-- Left: Showroom Validation Protocol (Slide 13, 14, 15) -->
-        <div class="lg:col-span-6 space-y-6">
-          <span class="text-goldBrush text-xs font-semibold tracking-widest uppercase">SHOWROOM VALIDATION &amp; JOURNEY (SLIDE 13–15)</span>
-          <h2 class="font-serif text-3xl sm:text-4xl text-alabaster leading-tight">
-            거실 쇼룸 체험 프로그램:<br />
-            <span class="text-goldBrush italic">A·B 2분 비교 관람</span> &amp; 상담
-          </h2>
-          <p class="text-sm sm:text-base text-alabaster/75 leading-relaxed">
-            거실 리모델링이나 인테리어 공사를 앞둔 고객님을 모시고, 실제 거실과 동일한 조명 환경에서 정지 원화(A안)와 공간 연출(B안)을 각 2분씩 비교 관람합니다.
+      <div class="grid md:grid-cols-3 gap-8 mt-12">
+        <div class="p-7 rounded-2xl bg-white/5 border border-white/10">
+          <div class="text-goldAccent font-display text-3xl font-bold">01</div>
+          <h3 class="text-lg font-bold mt-3">쇼룸 2분 비교 체험</h3>
+          <p class="text-sm text-alabaster/75 mt-2.5 leading-relaxed">
+            실제 거실 조명과 소파 거리가 구현된 인테리어 쇼룸에서 A안(정지 원화)과 B안(전경·배경 분리 모션)을 직접 비교하고 선호하는 밝기와 움직임을 선택합니다.
           </p>
-
-          <!-- 4-Step Customer Journey -->
-          <div class="space-y-3 pt-2">
-            <div class="p-4 rounded-xl bg-charcoalCard/80 border border-alabaster/10 flex gap-4">
-              <span class="font-serif text-2xl text-goldBrush font-bold">01</span>
-              <div>
-                <h4 class="text-sm font-semibold text-alabaster">인지 · 전시 부스 &amp; 낮·밤 비교 영상</h4>
-                <p class="text-xs text-alabaster/65 mt-0.5">“집에서 켜면 어떤 느낌일까?” — 같은 거실의 낮 채광과 밤 조명 화면 비교</p>
-              </div>
-            </div>
-            <div class="p-4 rounded-xl bg-charcoalCard/80 border border-alabaster/10 flex gap-4">
-              <span class="font-serif text-2xl text-goldBrush font-bold">02</span>
-              <div>
-                <h4 class="text-sm font-semibold text-alabaster">쇼룸 2분 교차 관람 (A안 vs B안)</h4>
-                <p class="text-xs text-alabaster/65 mt-0.5">같은 소파 거리에서 A·B 연출을 각 2분 관람 후 공간감과 편안함(5점 척도) 평가</p>
-              </div>
-            </div>
-            <div class="p-4 rounded-xl bg-charcoalCard/80 border border-alabaster/10 flex gap-4">
-              <span class="font-serif text-2xl text-goldBrush font-bold">03</span>
-              <div>
-                <h4 class="text-sm font-semibold text-alabaster">계약 · 인테리어 쇼룸 현장 상담</h4>
-                <p class="text-xs text-alabaster/65 mt-0.5">거실 도면 치수 기반 설치 위치 확인 및 기기·시공·작품 항목별 투명 견적 안내</p>
-              </div>
-            </div>
-            <div class="p-4 rounded-xl bg-charcoalCard/80 border border-alabaster/10 flex gap-4">
-              <span class="font-serif text-2xl text-goldBrush font-bold">04</span>
-              <div>
-                <h4 class="text-sm font-semibold text-alabaster">사용 · 계절별 추가 작품 선택</h4>
-                <p class="text-xs text-alabaster/65 mt-0.5">온라인 작품 아카이브에서 새 작품 추가 및 가족별 선호 밝기 프리셋 활용</p>
-              </div>
-            </div>
-          </div>
         </div>
 
-        <!-- Right: Interactive Showroom & Quote Booking Form -->
-        <div class="lg:col-span-6">
-          <div class="glass-panel rounded-3xl p-6 sm:p-8 shadow-2xl">
-            <h3 class="text-xl sm:text-2xl font-bold text-alabaster mb-1">쇼룸 체험 및 예상 견적 상담 신청</h3>
-            <p class="text-xs text-alabaster/70 mb-6">거실 공사 일정과 선호 연출을 남겨주시면 전담 공간 디렉터가 연락드립니다.</p>
-
-            <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="space-y-4">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs font-medium text-alabaster/80 mb-1.5">성함 *</label>
-                  <input type="text" id="userName" required placeholder="홍길동" class="w-full px-3.5 py-2.5 rounded-xl bg-charcoalWarm/80 border border-alabaster/20 text-sm text-alabaster focus:outline-none focus:border-goldBrush" />
-                </div>
-                <div>
-                  <label class="block text-xs font-medium text-alabaster/80 mb-1.5">연락처 *</label>
-                  <input type="tel" id="userPhone" required placeholder="010-0000-0000" class="w-full px-3.5 py-2.5 rounded-xl bg-charcoalWarm/80 border border-alabaster/20 text-sm text-alabaster focus:outline-none focus:border-goldBrush" />
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs font-medium text-alabaster/80 mb-1.5">거실 리모델링 / 공사 예정 시기</label>
-                  <select id="remodelTiming" class="w-full px-3.5 py-2.5 rounded-xl bg-charcoalWarm/80 border border-alabaster/20 text-sm text-alabaster focus:outline-none focus:border-goldBrush">
-                    <option value="3개월 이내">3개월 이내 공사 예정</option>
-                    <option value="3~6개월 이내">3~6개월 이내 계획 중</option>
-                    <option value="부분 인테리어/단독 설치">부분 인테리어 / 단독 설치 희망</option>
-                    <option value="단순 쇼룸 체험">먼저 쇼룸 체험만 희망</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-xs font-medium text-alabaster/80 mb-1.5">시뮬레이터 선호 연출</label>
-                  <select id="preferredVersion" class="w-full px-3.5 py-2.5 rounded-xl bg-charcoalWarm/80 border border-alabaster/20 text-sm text-alabaster focus:outline-none focus:border-goldBrush">
-                    <option value="B안 (공간 연출 - 전경 고정/배경 이동)">B안 · 공간 연출 (깊이감 레이어)</option>
-                    <option value="A안 (원화 감상 - 정지 화면)">A안 · 원화 감상 (정지 화면)</option>
-                    <option value="쇼룸 비교 후 결정">쇼룸에서 A·B 직접 비교 후 결정</option>
-                  </select>
-                </div>
-              </div>
-
-              <!-- Quick 5-point Comfort/Spatial Rating from Simulator -->
-              <div class="p-4 rounded-xl bg-charcoalWarm/60 border border-alabaster/10">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs font-medium text-alabaster/85">온라인 시제품의 공간감 · 편안함 기대 점수 (5점 척도)</span>
-                  <span id="ratingDisplay" class="text-xs font-bold text-goldBrush">5 / 5점</span>
-                </div>
-                <div class="flex gap-2">
-                  <button type="button" onclick="setRating(1)" class="rating-btn flex-1 py-1.5 rounded-lg text-xs border border-alabaster/20 text-alabaster/70 hover:border-goldBrush">1</button>
-                  <button type="button" onclick="setRating(2)" class="rating-btn flex-1 py-1.5 rounded-lg text-xs border border-alabaster/20 text-alabaster/70 hover:border-goldBrush">2</button>
-                  <button type="button" onclick="setRating(3)" class="rating-btn flex-1 py-1.5 rounded-lg text-xs border border-alabaster/20 text-alabaster/70 hover:border-goldBrush">3</button>
-                  <button type="button" onclick="setRating(4)" class="rating-btn flex-1 py-1.5 rounded-lg text-xs border border-alabaster/20 text-alabaster/70 hover:border-goldBrush">4</button>
-                  <button type="button" onclick="setRating(5)" class="rating-btn flex-1 py-1.5 rounded-lg text-xs border border-goldBrush bg-goldBrush text-charcoalWarm font-bold">5</button>
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-xs font-medium text-alabaster/80 mb-1.5">문의 및 희망 장면 메모 (선택)</label>
-                <textarea id="userMemo" rows="2" placeholder="예: 거실 남향 창가 배치 희망, 반 고흐 밤하늘 외 모네 수련 작품 연출 문의" class="w-full px-3.5 py-2.5 rounded-xl bg-charcoalWarm/80 border border-alabaster/20 text-sm text-alabaster focus:outline-none focus:border-goldBrush"></textarea>
-              </div>
-
-              <button type="submit" class="w-full py-3.5 rounded-xl bg-goldBrush text-charcoalWarm font-bold text-sm hover:bg-goldLight transition shadow-gold-glow">
-                쇼룸 2분 비교 체험 &amp; 항목별 견적 상담 신청
-              </button>
-            </form>
-
-            <!-- Instant Confirmation Message Box (Replaces alert()) -->
-            <div id="bookingConfirmation" class="hidden mt-4 p-5 rounded-2xl bg-emeraldDeep border border-goldBrush text-alabaster space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-sm font-bold text-goldBrush">✓ 쇼룸 체험 및 견적 상담 신청이 접수되었습니다</span>
-                <button onclick="resetBookingForm()" class="text-xs text-alabaster/60 hover:text-alabaster underline">다시 작성</button>
-              </div>
-              <p id="confirmationSummary" class="text-xs text-alabaster/85 leading-relaxed"></p>
-            </div>
-          </div>
+        <div class="p-7 rounded-2xl bg-white/5 border border-white/10">
+          <div class="text-goldAccent font-display text-3xl font-bold">02</div>
+          <h3 class="text-lg font-bold mt-3">리모델링 동시 배선·시공</h3>
+          <p class="text-sm text-alabaster/75 mt-2.5 leading-relaxed">
+            제휴 인테리어 업체와 협업하여 거실 공사 단계에서 전원·매립 배선과 설치 위치를 한 번에 설계해 투명 화면 특유의 개방감을 해치지 않습니다.
+          </p>
         </div>
 
+        <div class="p-7 rounded-2xl bg-white/5 border border-white/10">
+          <div class="text-goldAccent font-display text-3xl font-bold">03</div>
+          <h3 class="text-lg font-bold mt-3">구성원 맞춤 작품·조도 전환</h3>
+          <p class="text-sm text-alabaster/75 mt-2.5 leading-relaxed">
+            가족 구성원 각자가 선호하는 명화와 밝기 프리셋을 저장해 두고, 아침·저녁·취침 전 버튼 하나로 거실 분위기를 즉시 전환할 수 있습니다.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER & TEAM CREDITS -->
-  <footer class="bg-charcoalWarm border-t border-alabaster/10 py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+  <!-- Itemized Transparent Quote Estimator -->
+  <section id="quote" class="py-24 bg-alabaster text-charcoalWarm">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-xs font-semibold uppercase tracking-widest text-goldAccent">Transparent Pricing</span>
+        <h2 class="text-3xl sm:text-4xl font-bold mt-2">항목별 예상 견적 시뮬레이터</h2>
+        <p class="text-charcoalWarm/70 mt-3 text-sm sm:text-base">
+          기기비·현장 시공비·작품 콘텐츠 비용을 불투명하게 묶지 않고 항목별로 투명하게 분리해 안내합니다.
+        </p>
+      </div>
+
+      <div class="mt-12 bg-white rounded-3xl shadow-lg border border-charcoalWarm/10 p-8 sm:p-10 grid md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-7 space-y-6">
+          <!-- Display Option -->
+          <div>
+            <label class="block text-sm font-bold mb-2">1. 투명 디스플레이 사양 선택</label>
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" id="q-dev-77" onclick="selectDevice('77')"
+                      class="p-3.5 rounded-xl border-2 border-goldAccent bg-goldAccent/10 text-left transition-all">
+                <div class="text-sm font-bold">77형 투명 OLED</div>
+                <div class="text-xs text-charcoalWarm/65 mt-0.5">거실 메인 아트월용 (기본)</div>
+              </button>
+              <button type="button" id="q-dev-55" onclick="selectDevice('55')"
+                      class="p-3.5 rounded-xl border border-charcoalWarm/15 hover:border-goldAccent text-left transition-all">
+                <div class="text-sm font-bold">55형 투명 OLED</div>
+                <div class="text-xs text-charcoalWarm/65 mt-0.5">파티션·서재 포인트용</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Installation Type -->
+          <div>
+            <label class="block text-sm font-bold mb-2">2. 현장 시공 및 세팅 방식</label>
+            <select id="q-install" onchange="recalcQuote()"
+                    class="w-full p-3.5 rounded-xl border border-charcoalWarm/20 bg-alabaster/50 text-sm focus:outline-none focus:border-goldAccent">
+              <option value="remodel">거실 리모델링 동시 시공 · 매립 배선 세팅 (280만 원)</option>
+              <option value="stand">기존 거실 스탠드형 설치 · 조도 캘리브레이션 (150만 원)</option>
+            </select>
+          </div>
+
+          <!-- Extra Artworks -->
+          <div>
+            <div class="flex justify-between text-sm font-bold mb-2">
+              <label for="q-art-count">3. 추가 공간연출 작품 (기본 야경 1점 포함)</label>
+              <span id="q-art-label" class="text-goldAccent">+ 0점 (건별 45만 원)</span>
+            </div>
+            <input id="q-art-count" type="range" min="0" max="5" value="0" oninput="recalcQuote()" class="w-full cursor-pointer" />
+            <div class="flex justify-between text-[11px] text-charcoalWarm/50 mt-1">
+              <span>기본 1점만</span>
+              <span>+1점</span>
+              <span>+2점</span>
+              <span>+3점</span>
+              <span>+4점</span>
+              <span>+5점</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Breakdown Card -->
+        <div class="md:col-span-5 bg-charcoalWarm text-alabaster p-7 rounded-2xl space-y-4">
+          <div class="text-xs uppercase tracking-wider text-goldAccent font-semibold">항목별 상세 내역</div>
+          <div class="space-y-2.5 text-sm border-b border-white/10 pb-4">
+            <div class="flex justify-between">
+              <span class="text-alabaster/70">기기 조달 비용</span>
+              <span id="cost-device" class="font-medium">7,500만 원</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-alabaster/70">시공 · 현장 조도 세팅</span>
+              <span id="cost-install" class="font-medium">280만 원</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-alabaster/70">기본 야경 1점 (전경·배경 분리)</span>
+              <span class="font-medium text-goldAccent">기본 포함</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-alabaster/70">추가 작품 콘텐츠</span>
+              <span id="cost-art" class="font-medium">0만 원</span>
+            </div>
+          </div>
+          <div class="pt-1 flex items-baseline justify-between">
+            <span class="text-xs text-alabaster/70">예상 총 견적 (VAT 별도)</span>
+            <span id="cost-total" class="text-2xl font-bold text-goldAccent">7,780만 원</span>
+          </div>
+          <p class="text-[11px] text-alabaster/55 leading-relaxed">
+            * 기기 시세 및 현장 배선 환경에 따라 쇼룸 상담 시 항목별 확정 견적서를 제공해 드립니다.
+          </p>
+          <a href="#consult" onclick="syncQuoteToForm()"
+             class="block w-full text-center py-3 rounded-xl bg-goldAccent hover:bg-goldHover text-charcoalWarm font-bold text-sm transition-colors">
+            이 구성으로 상담 신청하기
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Showroom Experience & Consultation Booking Form -->
+  <section id="consult" class="py-24 bg-[#EFECE6] text-charcoalWarm border-t border-charcoalWarm/10">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="text-center max-w-xl mx-auto">
+        <span class="text-xs font-semibold uppercase tracking-widest text-goldAccent">Showroom & Consultation</span>
+        <h2 class="text-3xl sm:text-4xl font-bold mt-2">쇼룸 시연 예약 및 설치 상담 신청</h2>
+        <p class="text-charcoalWarm/70 mt-3 text-sm sm:text-base">
+          거실 리모델링을 앞두고 계신가요? 인테리어 쇼룸에서 A안(원화)과 B안(공간 연출)을 직접 체험하고 우리 집 거실 치수에 맞춘 상담을 받아보세요.
+        </p>
+      </div>
+
+      <form id="consult-form" onsubmit="handleConsultSubmit(event)"
+            class="mt-10 bg-white p-8 sm:p-10 rounded-3xl shadow-xl border border-charcoalWarm/10 space-y-6">
+        <div class="grid sm:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-charcoalWarm/70 mb-2">신청자 성함 *</label>
+            <input type="text" id="f-name" required placeholder="예: 김서연"
+                   class="w-full px-4 py-3 rounded-xl border border-charcoalWarm/20 focus:outline-none focus:border-goldAccent text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-charcoalWarm/70 mb-2">연락처 *</label>
+            <input type="tel" id="f-phone" required placeholder="010-0000-0000"
+                   class="w-full px-4 py-3 rounded-xl border border-charcoalWarm/20 focus:outline-none focus:border-goldAccent text-sm" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-charcoalWarm/70 mb-2">희망 상담 유형</label>
+            <select id="f-type" class="w-full px-4 py-3 rounded-xl border border-charcoalWarm/20 focus:outline-none focus:border-goldAccent text-sm bg-white">
+              <option value="showroom">인테리어 쇼룸 2분 A/B 시연 체험</option>
+              <option value="remodel">거실 리모델링 동시 설치 · 현장 방문 상담</option>
+              <option value="quote">항목별 상세 견적 및 작품 카탈로그 문의</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-charcoalWarm/70 mb-2">거실 공사 · 입주 예정 시기</label>
+            <select id="f-timing" class="w-full px-4 py-3 rounded-xl border border-charcoalWarm/20 focus:outline-none focus:border-goldAccent text-sm bg-white">
+              <option value="1m">1개월 이내</option>
+              <option value="3m" selected>1~3개월 이내 (인테리어 설계 중)</option>
+              <option value="6m">3~6개월 이내</option>
+              <option value="undecided">시기 미정 · 먼저 체험 희망</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Simulator Preference Feedback -->
+        <div class="p-5 rounded-2xl bg-alabaster border border-charcoalWarm/10 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-bold">시뮬레이터 체험 의견 (선택)</span>
+            <span class="text-xs text-charcoalWarm/60">선택하신 연출 선호도가 상담 준비에 반영됩니다</span>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-charcoalWarm/70 mb-1.5">더 선호하는 연출 방식</label>
+              <select id="f-pref" class="w-full px-3.5 py-2.5 rounded-xl border border-charcoalWarm/15 bg-white text-sm">
+                <option value="B">B안 · 공간 연출 (전경 고정 · 배경 이동)</option>
+                <option value="A">A안 · 원화 정지 감상</option>
+                <option value="both">현장에서 직접 비교 후 결정</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-charcoalWarm/70 mb-1.5">시뮬레이터 공간감 · 편안함 만족도</label>
+              <select id="f-score" class="w-full px-3.5 py-2.5 rounded-xl border border-charcoalWarm/15 bg-white text-sm">
+                <option value="5">5점 — 매우 편안하고 거실에 잘 어울림</option>
+                <option value="4">4점 — 공간감이 살아나고 인상적임</option>
+                <option value="3">3점 — 보통 (실물 조명 확인 필요)</option>
+                <option value="2">2점 — 움직임·밝기 조정 필요</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-charcoalWarm/70 mb-2">거실 평형 · 소파 거리 · 요청사항</label>
+          <textarea id="f-memo" rows="3" placeholder="예: 34평 아파트 거실 아트월 설치 희망, 저녁 시간대 은은한 조명 위주로 사용 예정입니다."
+                    class="w-full px-4 py-3 rounded-xl border border-charcoalWarm/20 focus:outline-none focus:border-goldAccent text-sm"></textarea>
+        </div>
+
+        <button type="submit"
+                class="w-full py-4 rounded-xl bg-emeraldDeep hover:bg-charcoalWarm text-alabaster font-bold text-sm tracking-wide transition-colors shadow-lg">
+          쇼룸 체험 및 맞춤 상담 신청하기
+        </button>
+
+        <!-- Confirmation Message -->
+        <div id="consult-success" class="hidden p-5 rounded-2xl bg-emeraldDeep/10 border border-emeraldDeep text-emeraldDeep text-sm leading-relaxed">
+          <div class="font-bold text-base mb-1">상담 및 쇼룸 체험 신청이 접수되었습니다.</div>
+          <p id="consult-summary"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-charcoalWarm text-alabaster/70 py-12 border-t border-white/10 text-xs">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div>
-        <div class="font-serif text-xl text-alabaster">Art of Personal Space</div>
-        <p class="text-xs text-alabaster/60 mt-1">
-          개인 공간의 예술적 확장 — 거실 조명·가구 배치에 맞춘 투명 화면 작품 연출 인테리어 서비스
-        </p>
+        <span class="font-display text-lg text-alabaster font-semibold">Art of Personal Space</span>
+        <span class="mx-2 text-white/20">|</span>
+        <span>거실 조명·가구 배치에 맞춘 투명 화면 작품 연출 인테리어 서비스</span>
       </div>
-
-      <div class="text-left sm:text-right">
-        <div class="text-xs font-semibold text-goldBrush tracking-wider uppercase mb-1">Project Team · 창업조사계획서 기말 발표</div>
-        <p class="text-xs text-alabaster/75">
-          2024270612 김영도 &nbsp;·&nbsp; 2024270610 김성준 &nbsp;·&nbsp; 2024270613 이채운
-        </p>
+      <div class="text-alabaster/50">
+        Project Team · 김영도 · 김성준 · 이채운
       </div>
     </div>
   </footer>
 
-  <!-- INTERACTIVE CANVAS & APPLICATION LOGIC -->
   <script>
-    // ==========================================
-    // 1. STATE MANAGEMENT
-    // ==========================================
-    const state = {
-      heroMode: 'art',          // 'art' | 'glass'
-      simVersion: 'B',          // 'A' (static painting) | 'B' (parallax depth)
-      tpo: 'evening',           // 'morning' | 'evening' | 'night'
-      brightness: 80,           // 0 - 100
-      isPlaying: true,          // sky drift animation active
-      xrayBoost: false,         // emphasize background furniture visibility through glass
-      skyOffset: 0,             // horizontal parallax offset for stars & swirls
-      installType: 'stand',     // 'stand' | 'builtin'
-      extraArts: 2,
-      customTune: false,
-      rating: 5
-    };
+    // Hero ON/OFF Toggle
+    function setHeroMode(isOn) {
+      const artLayer = document.getElementById('hero-art-layer');
+      const dot = document.getElementById('hero-status-dot');
+      const text = document.getElementById('hero-status-text');
+      const btnOn = document.getElementById('hero-btn-on');
+      const btnOff = document.getElementById('hero-btn-off');
 
-    // Pre-generate deterministic stars & swirling clouds for the Starry Night artwork
-    const stars = Array.from({ length: 42 }, (_, i) => ({
-      x: ((i * 73) % 100) / 100,
-      y: ((i * 41) % 62) / 100,
-      r: (i % 3 === 0) ? 2.4 : 1.3,
-      twinkleOffset: i * 0.7
-    }));
-
-    const clouds = [
-      { x: 0.22, y: 0.28, rx: 95, ry: 28, color: 'rgba(130, 178, 224, 0.28)' },
-      { x: 0.58, y: 0.22, rx: 120, ry: 34, color: 'rgba(218, 189, 114, 0.22)' },
-      { x: 0.85, y: 0.36, rx: 105, ry: 26, color: 'rgba(104, 156, 212, 0.25)' }
-    ];
-
-    // ==========================================
-    // 2. HERO SECTION TOGGLE
-    // ==========================================
-    function setHeroMode(mode) {
-      state.heroMode = mode;
-      const artContent = document.getElementById('heroArtContent');
-      const btnArt = document.getElementById('heroModeArt');
-      const btnGlass = document.getElementById('heroModeGlass');
-      const statusText = document.getElementById('heroStatusText');
-      const statusDot = document.getElementById('heroStatusDot');
-
-      if (mode === 'art') {
-        artContent.style.opacity = '0.88';
-        btnArt.className = 'px-3 py-1 rounded-md text-xs font-medium bg-goldBrush text-charcoalWarm transition';
-        btnGlass.className = 'px-3 py-1 rounded-md text-xs font-medium text-alabaster/70 hover:text-alabaster transition';
-        statusText.textContent = '77" 투명 OLED · 야경 공간 연출 활성';
-        statusDot.className = 'w-1.5 h-1.5 rounded-full bg-goldBrush';
+      if (isOn) {
+        artLayer.style.opacity = '0.9';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        text.textContent = '작품 연출 ON — 저녁 거실 모드';
+        btnOn.className = 'px-3.5 py-1 rounded-full bg-goldAccent text-charcoalWarm font-semibold transition-all';
+        btnOff.className = 'px-3.5 py-1 rounded-full text-alabaster/80 hover:text-white transition-all';
       } else {
-        artContent.style.opacity = '0.06';
-        btnGlass.className = 'px-3 py-1 rounded-md text-xs font-medium bg-goldBrush text-charcoalWarm transition';
-        btnArt.className = 'px-3 py-1 rounded-md text-xs font-medium text-alabaster/70 hover:text-alabaster transition';
-        statusText.textContent = '투명 상태 유지 · 뒤쪽 거실 가구 그대로 투과';
-        statusDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
+        artLayer.style.opacity = '0';
+        dot.className = 'w-2 h-2 rounded-full bg-neutral-400';
+        text.textContent = '투명 유리 OFF — 뒤쪽 거실 가구 그대로 투과';
+        btnOff.className = 'px-3.5 py-1 rounded-full bg-goldAccent text-charcoalWarm font-semibold transition-all';
+        btnOn.className = 'px-3.5 py-1 rounded-full text-alabaster/80 hover:text-white transition-all';
       }
     }
 
-    // ==========================================
-    // 3. PROTOTYPE SIMULATOR CONTROLS (A/B & TPO)
-    // ==========================================
-    function setSimVersion(ver) {
-      state.simVersion = ver;
-      const btnA = document.getElementById('btnModeA');
-      const btnB = document.getElementById('btnModeB');
-      const cardA = document.getElementById('cardInfoA');
-      const cardB = document.getElementById('cardInfoB');
+    // Simulator State
+    let currentVersion = 'B';
+    let isPlaying = true;
+
+    function setVersion(ver) {
+      currentVersion = ver;
+      const sky = document.getElementById('sim-sky-layer');
+      const badge = document.getElementById('sim-mode-badge');
+      const btnA = document.getElementById('btn-mode-a');
+      const btnB = document.getElementById('btn-mode-b');
 
       if (ver === 'A') {
-        btnA.className = 'p-3.5 rounded-xl border-2 border-goldBrush bg-emeraldDeep/80 text-left shadow-gold-glow transition';
-        btnA.querySelector('div:first-child').className = 'text-sm font-semibold text-goldBrush';
-        btnB.className = 'p-3.5 rounded-xl border border-alabaster/20 bg-charcoalWarm/60 text-left hover:border-goldBrush/50 transition';
-        btnB.querySelector('div:first-child').className = 'text-sm font-semibold text-alabaster';
+        sky.classList.add('animate-sky-paused');
+        badge.textContent = 'A안 · 원화 감상 (정지 화면)';
+        btnA.className = 'p-3.5 rounded-xl border text-left transition-all border-goldAccent bg-emeraldDeep text-alabaster shadow-md';
+        btnA.querySelector('div:nth-child(1)').className = 'text-xs font-semibold text-goldAccent';
+        btnA.querySelector('p').className = 'text-[11px] text-alabaster/75 mt-1';
 
-        cardA.className = 'p-4 rounded-xl border border-goldBrush/40 bg-emeraldDeep/40 transition';
-        cardB.className = 'p-4 rounded-xl border border-alabaster/10 bg-charcoalCard/60 transition';
+        btnB.className = 'p-3.5 rounded-xl border text-left transition-all border-charcoalWarm/15 hover:border-goldAccent bg-white text-charcoalWarm';
+        btnB.querySelector('div:nth-child(1)').className = 'text-xs font-semibold text-charcoalWarm/60';
+        btnB.querySelector('p').className = 'text-[11px] text-charcoalWarm/60 mt-1';
       } else {
-        btnB.className = 'p-3.5 rounded-xl border-2 border-goldBrush bg-emeraldDeep/80 text-left shadow-gold-glow transition';
-        btnB.querySelector('div:first-child').className = 'text-sm font-semibold text-goldBrush';
-        btnA.className = 'p-3.5 rounded-xl border border-alabaster/20 bg-charcoalWarm/60 text-left hover:border-goldBrush/50 transition';
-        btnA.querySelector('div:first-child').className = 'text-sm font-semibold text-alabaster';
+        if (isPlaying) sky.classList.remove('animate-sky-paused');
+        badge.textContent = 'B안 · 공간 연출 (깊이감 모션)';
+        btnB.className = 'p-3.5 rounded-xl border text-left transition-all border-goldAccent bg-emeraldDeep text-alabaster shadow-md';
+        btnB.querySelector('div:nth-child(1)').className = 'text-xs font-semibold text-goldAccent';
+        btnB.querySelector('p').className = 'text-[11px] text-alabaster/75 mt-1';
 
-        cardB.className = 'p-4 rounded-xl border border-goldBrush/40 bg-emeraldDeep/40 transition';
-        cardA.className = 'p-4 rounded-xl border border-alabaster/10 bg-charcoalCard/60 transition';
+        btnA.className = 'p-3.5 rounded-xl border text-left transition-all border-charcoalWarm/15 hover:border-goldAccent bg-white text-charcoalWarm';
+        btnA.querySelector('div:nth-child(1)').className = 'text-xs font-semibold text-charcoalWarm/60';
+        btnA.querySelector('p').className = 'text-[11px] text-charcoalWarm/60 mt-1';
       }
-
-      // If user switches to B while brightness is 0 (morning OFF), gently turn evening on so they can see B
-      if (state.brightness === 0) {
-        setTpoPreset('evening');
-        return;
-      }
-      syncSimulatorUI();
     }
 
-    function setTpoPreset(preset) {
-      state.tpo = preset;
-      const presets = ['morning', 'evening', 'night'];
-      const btnMap = {
-        morning: document.getElementById('btnTpoMorning'),
-        evening: document.getElementById('btnTpoEvening'),
-        night: document.getElementById('btnTpoNight')
-      };
+    function applyTPO(preset) {
+      const daylight = document.getElementById('sim-daylight-overlay');
+      const tpoLabel = document.getElementById('sim-tpo-label');
+      const sky = document.getElementById('sim-sky-layer');
+      const playBtn = document.getElementById('btn-play-toggle');
 
-      presets.forEach(p => {
-        const el = btnMap[p];
-        if (p === preset) {
-          el.className = 'w-full p-3 rounded-xl border border-goldBrush bg-emeraldDeep/80 transition flex items-center justify-between text-left';
-          el.querySelector('div div:first-child').className = 'text-sm font-medium text-goldBrush';
-        } else {
-          el.className = 'w-full p-3 rounded-xl border border-alabaster/15 bg-charcoalWarm/50 hover:border-goldBrush/40 transition flex items-center justify-between text-left';
-          el.querySelector('div div:first-child').className = 'text-sm font-medium text-alabaster';
-        }
+      ['morning', 'evening', 'night'].forEach(id => {
+        const el = document.getElementById('tpo-' + id);
+        el.className = 'w-full p-3 rounded-xl border border-charcoalWarm/15 hover:border-goldAccent flex items-center justify-between text-left transition-all';
       });
+      const activeEl = document.getElementById('tpo-' + preset);
+      activeEl.className = 'w-full p-3 rounded-xl border border-goldAccent bg-goldAccent/10 flex items-center justify-between text-left transition-all';
 
       if (preset === 'morning') {
-        state.brightness = 0;
-        state.isPlaying = false;
+        daylight.style.opacity = '0.45';
+        tpoLabel.textContent = '아침 · 외출 준비 모드 (투명 OFF)';
+        updateBrightness(0);
+        document.getElementById('slider-brightness').value = 0;
+        updateTransparency(85);
+        document.getElementById('slider-transparency').value = 85;
       } else if (preset === 'evening') {
-        state.brightness = 80;
-        state.isPlaying = true;
+        daylight.style.opacity = '0';
+        tpoLabel.textContent = '저녁 · 소파 휴식 모드';
+        setVersion('B');
+        isPlaying = true;
+        sky.classList.remove('animate-sky-paused');
+        playBtn.textContent = '일시정지';
+        updateBrightness(80);
+        document.getElementById('slider-brightness').value = 80;
+        updateTransparency(45);
+        document.getElementById('slider-transparency').value = 45;
       } else if (preset === 'night') {
-        state.brightness = 25;
-        state.isPlaying = false;
+        daylight.style.opacity = '0';
+        tpoLabel.textContent = '밤 · 취침 전 모드 (조도 낮춤 · 정지)';
+        isPlaying = false;
+        sky.classList.add('animate-sky-paused');
+        playBtn.textContent = '재생';
+        updateBrightness(25);
+        document.getElementById('slider-brightness').value = 25;
+        updateTransparency(35);
+        document.getElementById('slider-transparency').value = 35;
       }
+    }
 
-      document.getElementById('brightnessSlider').value = state.brightness;
-      syncSimulatorUI();
+    function toggleMotion() {
+      const sky = document.getElementById('sim-sky-layer');
+      const playBtn = document.getElementById('btn-play-toggle');
+      isPlaying = !isPlaying;
+      if (isPlaying && currentVersion === 'B') {
+        sky.classList.remove('animate-sky-paused');
+        playBtn.textContent = '일시정지';
+      } else {
+        sky.classList.add('animate-sky-paused');
+        playBtn.textContent = '재생';
+      }
     }
 
     function updateBrightness(val) {
-      state.brightness = Number(val);
-      syncSimulatorUI();
+      document.getElementById('sim-artwork-container').style.opacity = val / 100;
+      document.getElementById('label-brightness').textContent = val + '%';
+      document.getElementById('sim-brightness-val').textContent = val + '%';
     }
 
-    function togglePlayPause() {
-      state.isPlaying = !state.isPlaying;
-      syncSimulatorUI();
+    function updateTransparency(val) {
+      // Higher transparency = lower dark backing opacity
+      const backingOpacity = Math.max(0.08, 1 - (val / 100));
+      document.getElementById('sim-glass-backing').style.opacity = backingOpacity.toFixed(2);
+      document.getElementById('label-transparency').textContent = val + '%';
+      document.getElementById('sim-trans-val').textContent = val + '%';
     }
 
-    function toggleTransparencyBoost() {
-      state.xrayBoost = !state.xrayBoost;
-      const btn = document.getElementById('btnXray');
-      const label = document.getElementById('xrayText');
-      if (state.xrayBoost) {
-        btn.className = 'py-2.5 px-3 rounded-xl bg-emeraldDeep border border-goldBrush text-xs font-medium text-goldBrush flex items-center justify-center gap-2 transition';
-        label.textContent = '배경 투과 강조 ON';
+    // Quote Estimator Logic
+    let selectedDevice = '77';
+    function selectDevice(size) {
+      selectedDevice = size;
+      const d77 = document.getElementById('q-dev-77');
+      const d55 = document.getElementById('q-dev-55');
+      if (size === '77') {
+        d77.className = 'p-3.5 rounded-xl border-2 border-goldAccent bg-goldAccent/10 text-left transition-all';
+        d55.className = 'p-3.5 rounded-xl border border-charcoalWarm/15 hover:border-goldAccent text-left transition-all';
       } else {
-        btn.className = 'py-2.5 px-3 rounded-xl bg-charcoalWarm border border-alabaster/20 hover:border-goldBrush text-xs font-medium text-alabaster flex items-center justify-center gap-2 transition';
-        label.textContent = '배경 가구 비침 강조';
+        d55.className = 'p-3.5 rounded-xl border-2 border-goldAccent bg-goldAccent/10 text-left transition-all';
+        d77.className = 'p-3.5 rounded-xl border border-charcoalWarm/15 hover:border-goldAccent text-left transition-all';
       }
+      recalcQuote();
     }
 
-    function syncSimulatorUI() {
-      document.getElementById('brightnessValText').textContent = `${state.brightness}%`;
-      document.getElementById('simBrightnessLabel').textContent = `밝기 ${state.brightness}%`;
+    function recalcQuote() {
+      const devCost = selectedDevice === '77' ? 7500 : 4200;
+      const installType = document.getElementById('q-install').value;
+      const installCost = installType === 'remodel' ? 280 : 150;
+      const extraArt = parseInt(document.getElementById('q-art-count').value, 10);
+      const artCost = extraArt * 45;
+      const total = devCost + installCost + artCost;
 
-      const badgeMode = document.getElementById('badgeMode');
-      const badgeTpo = document.getElementById('badgeTpo');
-      const simDescription = document.getElementById('simDescription');
-      const playIcon = document.getElementById('playPauseIcon');
-      const playText = document.getElementById('playPauseText');
-
-      playIcon.textContent = state.isPlaying ? '⏸' : '▶';
-      playText.textContent = state.isPlaying ? '하늘 움직임 정지' : '하늘 움직임 재생';
-
-      const tpoNames = {
-        morning: '아침 · 외출 준비',
-        evening: '저녁 · 소파 휴식',
-        night: '밤 · 취침 전'
-      };
-      badgeTpo.textContent = tpoNames[state.tpo];
-
-      if (state.brightness === 0) {
-        badgeMode.textContent = '작품 OFF · 투명 유리 상태';
-        simDescription.textContent = '화면이 꺼져 투명 유리처럼 작동하며, 뒤쪽 거실 가구와 자연 채광이 그대로 투과됩니다.';
-      } else if (state.simVersion === 'A') {
-        badgeMode.textContent = 'A안 · 원화 감상 (정지 화면 1장)';
-        simDescription.textContent = '팀이 구성한 야경 원화를 정지 화면 1장으로 표시합니다. B안과 전환해 공간 깊이감을 비교해 보세요.';
-      } else {
-        badgeMode.textContent = 'B안 · 공간 연출 (전경 고정 · 배경 이동)';
-        simDescription.textContent = state.isPlaying
-          ? '전경의 사이프러스 나무는 고정되고 뒤쪽 밤하늘만 천천히 이동해 입체적인 공간감을 연출합니다.'
-          : '취침 전 또는 정지 모드: 움직임을 멈추고 은은한 조도로 거실 분위기를 유지합니다.';
-      }
+      document.getElementById('q-art-label').textContent = `+ ${extraArt}점 (건별 45만 원)`;
+      document.getElementById('cost-device').textContent = devCost.toLocaleString() + '만 원';
+      document.getElementById('cost-install').textContent = installCost.toLocaleString() + '만 원';
+      document.getElementById('cost-art').textContent = artCost.toLocaleString() + '만 원';
+      document.getElementById('cost-total').textContent = total.toLocaleString() + '만 원';
     }
 
-    // ==========================================
-    // 4. CANVAS RENDERING (HERO & PROTOTYPE)
-    // ==========================================
-    function drawStarryArtwork(ctx, w, h, options) {
-      const { alpha, isParallax, skyOffset, time } = options;
-      if (alpha <= 0.01) return;
-
-      ctx.save();
-      ctx.globalAlpha = alpha;
-
-      // Deep Indigo & Teal Starry Sky Base
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
-      skyGrad.addColorStop(0, '#0B1D36');
-      skyGrad.addColorStop(0.55, '#163859');
-      skyGrad.addColorStop(1, '#10292E');
-      ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, w, h);
-
-      // Drifting Swirls & Clouds (Moves only in Mode B when playing)
-      const shiftX = isParallax ? skyOffset : 0;
-
-      clouds.forEach(c => {
-        const cx = ((c.x * w + shiftX) % (w + 200)) - 100;
-        const cy = c.y * h;
-        const grad = ctx.createRadialGradient(cx, cy, 8, cx, cy, c.rx);
-        grad.addColorStop(0, c.color);
-        grad.addColorStop(1, 'rgba(22, 56, 89, 0)');
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.ellipse(cx, cy, c.rx, c.ry, -0.15, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      // Swirling Brushstroke Arcs (Van Gogh inspired)
-      ctx.strokeStyle = 'rgba(147, 197, 253, 0.24)';
-      ctx.lineWidth = 3;
-      for (let i = 0; i < 3; i++) {
-        const arcX = ((w * (0.3 + i * 0.28) + shiftX) % (w + 160)) - 80;
-        const arcY = h * (0.26 + (i % 2) * 0.1);
-        ctx.beginPath();
-        ctx.arc(arcX, arcY, 38 + i * 10, 0.2, Math.PI * 1.35);
-        ctx.stroke();
-      }
-
-      // Glowing Crescent Moon (Drifts subtly with background sky)
-      const moonX = ((w * 0.82 + shiftX * 0.7) % (w + 100)) - 50;
-      const moonY = h * 0.22;
-      const moonHalo = ctx.createRadialGradient(moonX, moonY, 6, moonX, moonY, 55);
-      moonHalo.addColorStop(0, 'rgba(250, 214, 115, 0.85)');
-      moonHalo.addColorStop(0.45, 'rgba(250, 214, 115, 0.22)');
-      moonHalo.addColorStop(1, 'rgba(250, 214, 115, 0)');
-      ctx.fillStyle = moonHalo;
-      ctx.beginPath();
-      ctx.arc(moonX, moonY, 55, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = '#FCE38A';
-      ctx.beginPath();
-      ctx.arc(moonX, moonY, 13, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Twinkling Stars (Moves with sky layer)
-      stars.forEach(s => {
-        const sx = ((s.x * w + shiftX) % w + w) % w;
-        const sy = s.y * h;
-        const pulse = isParallax ? (0.75 + 0.25 * Math.sin(time * 0.003 + s.twinkleOffset)) : 0.9;
-        ctx.fillStyle = `rgba(253, 230, 138, ${pulse})`;
-        ctx.beginPath();
-        ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      // Distant Rolling Hills (Midground)
-      ctx.fillStyle = '#0D222D';
-      ctx.beginPath();
-      ctx.moveTo(0, h);
-      ctx.lineTo(0, h * 0.72);
-      ctx.quadraticCurveTo(w * 0.35, h * 0.62, w * 0.65, h * 0.74);
-      ctx.quadraticCurveTo(w * 0.85, h * 0.8, w, h * 0.7);
-      ctx.lineTo(w, h);
-      ctx.closePath();
-      ctx.fill();
-
-      // FIXED FOREGROUND LAYER: Cypress Tree Silhouette (Always stationary for spatial anchor)
-      ctx.fillStyle = '#081517';
-      ctx.beginPath();
-      ctx.moveTo(w * 0.14, h);
-      ctx.quadraticCurveTo(w * 0.12, h * 0.55, w * 0.18, h * 0.16);
-      ctx.quadraticCurveTo(w * 0.23, h * 0.48, w * 0.25, h);
-      ctx.closePath();
-      ctx.fill();
-
-      // Subtle Golden Rim Highlight on Cypress Tree
-      ctx.strokeStyle = 'rgba(197, 160, 89, 0.35)';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-
-      ctx.restore();
+    function syncQuoteToForm() {
+      const totalText = document.getElementById('cost-total').textContent;
+      const extraArt = document.getElementById('q-art-count').value;
+      const installText = document.getElementById('q-install').selectedOptions[0].text;
+      document.getElementById('f-memo').value =
+        `[견적 시뮬레이터 선택 내역]\n- 사양: ${selectedDevice}형 투명 OLED\n- 시공: ${installText}\n- 추가 작품: ${extraArt}점 (예상 총액 ${totalText})\n\n거실 설치 및 쇼룸 시연 상담 요청드립니다.`;
     }
 
-    function renderPrototypeScene(time) {
-      const canvas = document.getElementById('prototypeCanvas');
-      if (!canvas) return;
-      const rect = canvas.parentElement.getBoundingClientRect();
-      if (canvas.width !== Math.floor(rect.width) || canvas.height !== Math.floor(rect.height)) {
-        canvas.width = Math.floor(rect.width);
-        canvas.height = Math.floor(rect.height);
-      }
-      const ctx = canvas.getContext('2d');
-      const w = canvas.width;
-      const h = canvas.height;
-
-      // Update parallax offset if B mode & playing
-      if (state.simVersion === 'B' && state.isPlaying && state.brightness > 0) {
-        state.skyOffset = (state.skyOffset + 0.28) % (w + 200);
-      }
-
-      // 1. LIVING ROOM ENVIRONMENT LIGHTING BY TPO
-      const isMorning = state.tpo === 'morning';
-      const isNight = state.tpo === 'night';
-
-      // Wall Background
-      const wallGrad = ctx.createLinearGradient(0, 0, 0, h * 0.78);
-      if (isMorning) {
-        wallGrad.addColorStop(0, '#DCD6CA');
-        wallGrad.addColorStop(1, '#C5BEB0');
-      } else if (isNight) {
-        wallGrad.addColorStop(0, '#0E1515');
-        wallGrad.addColorStop(1, '#090D0D');
-      } else {
-        wallGrad.addColorStop(0, '#22302F');
-        wallGrad.addColorStop(1, '#151E1D');
-      }
-      ctx.fillStyle = wallGrad;
-      ctx.fillRect(0, 0, w, h * 0.78);
-
-      // Wooden Floor
-      ctx.fillStyle = isMorning ? '#9C846B' : (isNight ? '#120E0C' : '#261E19');
-      ctx.fillRect(0, h * 0.78, w, h * 0.22);
-
-      // 2. FURNITURE BEHIND THE TRANSPARENT SCREEN (Proves transparency!)
-      // Left Bookshelf
-      ctx.fillStyle = isMorning ? '#B5AA99' : '#192221';
-      ctx.fillRect(w * 0.08, h * 0.2, w * 0.16, h * 0.56);
-      ctx.strokeStyle = 'rgba(197, 160, 89, 0.28)';
-      ctx.lineWidth = 1;
-      for (let s = 1; s <= 3; s++) {
-        const sy = h * (0.2 + s * 0.14);
-        ctx.beginPath();
-        ctx.moveTo(w * 0.08, sy);
-        ctx.lineTo(w * 0.24, sy);
-        ctx.stroke();
-      }
-      // Decorative Objects on Shelf
-      ctx.fillStyle = isMorning ? '#3E5C5A' : '#587E7B';
-      ctx.beginPath();
-      ctx.arc(w * 0.14, h * 0.31, h * 0.03, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Right Warm Floor Lamp
-      const lampX = w * 0.86;
-      const lampY = h * 0.32;
-      if (!isMorning) {
-        const glowRadius = isNight ? w * 0.14 : w * 0.22;
-        const lampGlow = ctx.createRadialGradient(lampX, lampY, 4, lampX, lampY, glowRadius);
-        lampGlow.addColorStop(0, isNight ? 'rgba(245, 200, 120, 0.28)' : 'rgba(245, 200, 120, 0.48)');
-        lampGlow.addColorStop(1, 'rgba(245, 200, 120, 0)');
-        ctx.fillStyle = lampGlow;
-        ctx.beginPath();
-        ctx.arc(lampX, lampY, glowRadius, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.strokeStyle = '#C5A059';
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(lampX, lampY);
-      ctx.lineTo(lampX, h * 0.78);
-      ctx.stroke();
-      ctx.fillStyle = isMorning ? '#F5EFE6' : '#E8CFA6';
-      ctx.beginPath();
-      ctx.moveTo(lampX - 18, lampY + 6);
-      ctx.lineTo(lampX + 18, lampY + 6);
-      ctx.lineTo(lampX + 11, lampY - 14);
-      ctx.lineTo(lampX - 11, lampY - 14);
-      ctx.closePath();
-      ctx.fill();
-
-      // Credenza Console Table directly behind the transparent OLED
-      ctx.fillStyle = isMorning ? '#755E4B' : '#2E2520';
-      ctx.fillRect(w * 0.28, h * 0.62, w * 0.44, h * 0.13);
-      // Plant vase on credenza behind glass
-      ctx.fillStyle = isMorning ? '#3B6E5C' : '#2C5447';
-      ctx.beginPath();
-      ctx.arc(w * 0.65, h * 0.57, h * 0.045, 0, Math.PI * 2);
-      ctx.fill();
-
-      // 3. TRANSPARENT OLED DISPLAY PANEL (Centered in Living Room)
-      const scrX = w * 0.18;
-      const scrY = h * 0.14;
-      const scrW = w * 0.64;
-      const scrH = h * 0.56;
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.roundRect(scrX, scrY, scrW, scrH, 10);
-      ctx.clip();
-
-      // Subtle Glass Tint
-      ctx.fillStyle = isMorning ? 'rgba(255, 255, 255, 0.14)' : 'rgba(15, 41, 40, 0.18)';
-      ctx.fillRect(scrX, scrY, scrW, scrH);
-
-      // Draw Artwork scaled by Brightness & Transparency Boost
-      const maxOpacity = state.xrayBoost ? 0.55 : 0.88;
-      const artAlpha = (state.brightness / 100) * maxOpacity;
-
-      ctx.save();
-      ctx.translate(scrX, scrY);
-      drawStarryArtwork(ctx, scrW, scrH, {
-        alpha: artAlpha,
-        isParallax: state.simVersion === 'B',
-        skyOffset: state.skyOffset,
-        time: time
-      });
-      ctx.restore();
-
-      // Diagonal Architectural Glass Reflection Sheen
-      const sheen = ctx.createLinearGradient(scrX, scrY, scrX + scrW, scrY + scrH);
-      sheen.addColorStop(0, 'rgba(255, 255, 255, 0.14)');
-      sheen.addColorStop(0.5, 'rgba(255, 255, 255, 0.02)');
-      sheen.addColorStop(1, 'rgba(255, 255, 255, 0.08)');
-      ctx.fillStyle = sheen;
-      ctx.fillRect(scrX, scrY, scrW, scrH);
-
-      ctx.restore();
-
-      // OLED Bezel Border (Ultra-thin brushed gold / glass edge)
-      ctx.strokeStyle = 'rgba(197, 160, 89, 0.65)';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.roundRect(scrX, scrY, scrW, scrH, 10);
-      ctx.stroke();
-
-      // 4. FOREGROUND SOFA SILHOUETTE (Viewer perspective)
-      ctx.fillStyle = isMorning ? '#4E5857' : '#121717';
-      ctx.beginPath();
-      ctx.roundRect(w * 0.12, h * 0.84, w * 0.76, h * 0.18, [18, 18, 0, 0]);
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(197, 160, 89, 0.2)';
-      ctx.stroke();
-
-      // Also render Hero Canvas smoothly
-      renderHeroCanvas(time);
-
-      requestAnimationFrame(renderPrototypeScene);
-    }
-
-    function renderHeroCanvas(time) {
-      const heroCanvas = document.getElementById('heroCanvas');
-      if (!heroCanvas) return;
-      const rect = heroCanvas.parentElement.getBoundingClientRect();
-      if (heroCanvas.width !== Math.floor(rect.width) || heroCanvas.height !== Math.floor(rect.height)) {
-        heroCanvas.width = Math.floor(rect.width);
-        heroCanvas.height = Math.floor(rect.height);
-      }
-      const ctx = heroCanvas.getContext('2d');
-      ctx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
-      drawStarryArtwork(ctx, heroCanvas.width, heroCanvas.height, {
-        alpha: 0.85,
-        isParallax: true,
-        skyOffset: (time * 0.02) % (heroCanvas.width + 200),
-        time: time
-      });
-    }
-
-    // ==========================================
-    // 5. ITEMIZED QUOTE CALCULATOR
-    // ==========================================
-    function selectInstallType(type) {
-      state.installType = type;
-      const btnStand = document.getElementById('optInstallStandard');
-      const btnBuiltIn = document.getElementById('optInstallBuiltIn');
-
-      if (type === 'stand') {
-        btnStand.className = 'p-4 rounded-xl border-2 border-emeraldDeep bg-emeraldDeep/5 text-left transition';
-        btnBuiltIn.className = 'p-4 rounded-xl border border-charcoalWarm/20 bg-white text-left hover:border-emeraldDeep/50 transition';
-      } else {
-        btnBuiltIn.className = 'p-4 rounded-xl border-2 border-emeraldDeep bg-emeraldDeep/5 text-left transition';
-        btnStand.className = 'p-4 rounded-xl border border-charcoalWarm/20 bg-white text-left hover:border-emeraldDeep/50 transition';
-      }
-      updateQuote();
-    }
-
-    function updateQuote() {
-      const extraCount = Number(document.getElementById('extraArtSlider').value);
-      const customTune = document.getElementById('customTuneCheck').checked;
-      state.extraArts = extraCount;
-      state.customTune = customTune;
-
-      const deviceCost = 42000000;
-      const installCost = state.installType === 'stand' ? 2500000 : 4200000;
-      const extraArtCost = extraCount * 180000;
-      const customCost = customTune ? 650000 : 0;
-      const total = deviceCost + installCost + extraArtCost + customCost;
-
-      document.getElementById('extraArtCountLabel').textContent = `${extraCount}점 추가`;
-      document.getElementById('costDevice').textContent = `₩${deviceCost.toLocaleString()}`;
-      document.getElementById('costInstall').textContent = `₩${installCost.toLocaleString()}`;
-      document.getElementById('labelExtraArt').textContent = `④ 추가 작품 (${extraCount}점 × ₩180,000)`;
-      document.getElementById('costExtraArt').textContent = `₩${extraArtCost.toLocaleString()}`;
-
-      const rowCustom = document.getElementById('rowCustomTune');
-      if (customTune) {
-        rowCustom.classList.remove('hidden');
-      } else {
-        rowCustom.classList.add('hidden');
-      }
-
-      document.getElementById('costTotal').textContent = `₩${total.toLocaleString()}`;
-    }
-
-    // ==========================================
-    // 6. SHOWROOM BOOKING & RATING HANDLERS
-    // ==========================================
-    function setRating(score) {
-      state.rating = score;
-      document.getElementById('ratingDisplay').textContent = `${score} / 5점`;
-      const buttons = document.querySelectorAll('.rating-btn');
-      buttons.forEach((btn, idx) => {
-        if (idx + 1 === score) {
-          btn.className = 'rating-btn flex-1 py-1.5 rounded-lg text-xs border border-goldBrush bg-goldBrush text-charcoalWarm font-bold';
-        } else {
-          btn.className = 'rating-btn flex-1 py-1.5 rounded-lg text-xs border border-alabaster/20 text-alabaster/70 hover:border-goldBrush';
-        }
-      });
-    }
-
-    function handleBookingSubmit(e) {
+    // Form Submission
+    function handleConsultSubmit(e) {
       e.preventDefault();
-      const name = document.getElementById('userName').value.trim();
-      const timing = document.getElementById('remodelTiming').value;
-      const version = document.getElementById('preferredVersion').value;
-      const totalEstimate = document.getElementById('costTotal').textContent;
+      const name = document.getElementById('f-name').value;
+      const type = document.getElementById('f-type').selectedOptions[0].text;
+      const pref = document.getElementById('f-pref').selectedOptions[0].text;
 
-      const summary = `${name}님, [${timing}] 일정에 맞춘 쇼룸 A·B 2분 비교 체험 및 상담 요청이 등록되었습니다. 선택하신 연출(${version}, 기대 점수 ${state.rating}점)과 시뮬레이터 예상 견적(${totalEstimate}) 기준으로 담당 공간 디렉터가 안내해 드리겠습니다.`;
-
-      document.getElementById('confirmationSummary').textContent = summary;
-      document.getElementById('bookingConfirmation').classList.remove('hidden');
-      document.getElementById('bookingForm').classList.add('opacity-50', 'pointer-events-none');
+      const box = document.getElementById('consult-success');
+      const summary = document.getElementById('consult-summary');
+      summary.textContent = `${name} 님의 [${type}] 요청(선호 연출: ${pref})이 정상 접수되었습니다. 담당 공간 컨설턴트가 입력하신 연락처로 쇼룸 일정과 맞춤 안내를 드리겠습니다.`;
+      box.classList.remove('hidden');
     }
-
-    function resetBookingForm() {
-      document.getElementById('bookingForm').reset();
-      document.getElementById('bookingForm').classList.remove('opacity-50', 'pointer-events-none');
-      document.getElementById('bookingConfirmation').classList.add('hidden');
-      setRating(5);
-    }
-
-    // ==========================================
-    // 7. INITIALIZATION ON WINDOW LOAD
-    // ==========================================
-    window.onload = function () {
-      syncSimulatorUI();
-      updateQuote();
-      requestAnimationFrame(renderPrototypeScene);
-    };
   </script>
 </body>
 </html>
