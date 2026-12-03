@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Art of Personal Space | 투명 디스플레이 하이엔드 아트 인테리어</title>
+  <title>Art of Personal Space | 투명 디스플레이 아트 인테리어</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -20,8 +20,7 @@
             pearl: '#F4F1EA',
           },
           fontFamily: {
-            display: ['"Cinzel"', '"Cormorant Garamond"', 'serif'],
-            serif: ['"Cormorant Garamond"', 'serif'],
+            display: ['"Cinzel"', 'serif'],
             sans: ['"Noto Sans KR"', 'sans-serif'],
           }
         }
@@ -29,10 +28,6 @@
     }
   </script>
   <style>
-    :root {
-      --gold: #D4AF37;
-      --gold-light: #F3E5AB;
-    }
     body {
       font-family: 'Noto Sans KR', sans-serif;
       background-color: #080A0A;
@@ -40,31 +35,16 @@
       overflow-x: hidden;
       word-break: keep-all;
     }
-
-    /* Ambient Cursor Aura */
     #cursor-aura {
       position: fixed;
-      width: 480px;
-      height: 480px;
+      width: 440px;
+      height: 440px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.11) 0%, rgba(13, 33, 32, 0.04) 45%, transparent 70%);
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
       pointer-events: none;
       transform: translate(-50%, -50%);
       z-index: 1;
-      transition: opacity 0.4s ease;
     }
-
-    /* Film Grain Texture Overlay */
-    .noise-overlay {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 50;
-      opacity: 0.035;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-    }
-
-    /* Shimmering Gold Gradient Text */
     .text-gold-shimmer {
       background: linear-gradient(120deg, #B8860B 0%, #F3E5AB 35%, #D4AF37 65%, #FFF2CC 100%);
       background-size: 200% auto;
@@ -76,84 +56,78 @@
       to { background-position: 200% center; }
     }
 
-    /* Starry Night Sky & Shooting Star Animations */
-    @keyframes skyPan {
-      0% { transform: scale(1.12) translate(0%, 0%) rotate(0deg); }
-      50% { transform: scale(1.16) translate(-3.5%, -1.5%) rotate(-0.8deg); }
-      100% { transform: scale(1.12) translate(0%, 0%) rotate(0deg); }
+    /* Seamless In-Place Depth Animations (No Horizontal Offset Mismatch!) */
+    @keyframes waveFlow {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      50% { transform: translateY(-7px) scaleY(1.06); }
     }
-    @keyframes swirlSpin {
+    @keyframes swirlRotate {
       0% { transform: rotate(0deg) scale(1); }
-      50% { transform: rotate(180deg) scale(1.08); }
+      50% { transform: rotate(180deg) scale(1.1); }
       100% { transform: rotate(360deg) scale(1); }
     }
-    @keyframes pulseStar {
-      0%, 100% { opacity: 0.55; transform: scale(0.95); }
-      50% { opacity: 1; transform: scale(1.15); }
+    @keyframes starGlow {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.25); }
     }
     @keyframes shootingStar {
-      0% { transform: translateX(0) translateY(0) rotate(-25deg); opacity: 0; }
-      10% { opacity: 1; }
-      35% { transform: translateX(-280px) translateY(130px) rotate(-25deg); opacity: 0; }
-      100% { transform: translateX(-280px) translateY(130px) rotate(-25deg); opacity: 0; }
-    }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
+      0% { transform: translate(0, 0) rotate(-25deg); opacity: 0; }
+      12% { opacity: 1; }
+      40% { transform: translate(-240px, 110px) rotate(-25deg); opacity: 0; }
+      100% { transform: translate(-240px, 110px) rotate(-25deg); opacity: 0; }
     }
 
-    .animate-sky-pan {
-      animation: skyPan 22s ease-in-out infinite;
-    }
-    .animate-swirl {
+    .anim-wave {
       transform-origin: center;
       transform-box: fill-box;
-      animation: swirlSpin 28s linear infinite;
+      animation: waveFlow 6s ease-in-out infinite;
     }
-    .animate-star-pulse {
+    .anim-wave-delay {
       transform-origin: center;
       transform-box: fill-box;
-      animation: pulseStar 4s ease-in-out infinite;
+      animation: waveFlow 7.5s ease-in-out infinite reverse;
     }
-    .animate-shooting {
-      animation: shootingStar 7s ease-in-out infinite;
+    .anim-swirl {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: swirlRotate 22s linear infinite;
     }
-    .animate-float {
-      animation: floatSlow 6s ease-in-out infinite;
+    .anim-star {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: starGlow 3.2s ease-in-out infinite;
+    }
+    .anim-shoot {
+      animation: shootingStar 5.5s ease-in-out infinite;
     }
     .paused-motion * {
       animation-play-state: paused !important;
     }
 
-    /* 3D Glass Card & Specular Glare */
     .glass-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(13, 33, 32, 0.25) 100%);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.045) 0%, rgba(13, 33, 32, 0.28) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(212, 175, 55, 0.22);
-      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 24px 55px -15px rgba(0, 0, 0, 0.8);
     }
     .tilt-stage {
       transform-style: preserve-3d;
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    /* Scroll Reveal Animation */
     .reveal {
       opacity: 0;
-      transform: translateY(32px);
-      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
-
-    /* Custom Range Slider */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
-      background: rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.14);
       height: 4px;
       border-radius: 999px;
     }
@@ -165,130 +139,115 @@
       border-radius: 50%;
       background: #D4AF37;
       border: 2px solid #080A0A;
-      box-shadow: 0 0 12px rgba(212, 175, 55, 0.8);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
       cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-    input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.25);
     }
   </style>
 </head>
 <body class="antialiased selection:bg-champagne selection:text-obsidian">
 
-  <!-- Subtle Film Grain & Cursor Aura -->
-  <div class="noise-overlay"></div>
   <div id="cursor-aura"></div>
 
-  <!-- Top Navigation -->
-  <header class="fixed top-0 inset-x-0 z-40 bg-obsidian/75 backdrop-blur-xl border-b border-champagne/15">
-    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3 group">
-        <span class="relative flex h-3 w-3">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-champagne opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-3 w-3 bg-champagne"></span>
-        </span>
-        <span class="font-display text-lg sm:text-xl tracking-[0.18em] text-pearl font-semibold">
+  <!-- Navigation -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-obsidian/80 backdrop-blur-xl border-b border-champagne/15">
+    <div class="max-w-7xl mx-auto px-6 h-18 py-4 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-champagne shadow-[0_0_10px_#D4AF37]"></span>
+        <span class="font-display text-base sm:text-lg tracking-[0.16em] text-pearl font-semibold">
           ART OF PERSONAL SPACE
         </span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-10 text-xs tracking-[0.12em] uppercase text-pearl/70">
+      <nav class="hidden md:flex items-center gap-8 text-xs tracking-widest uppercase text-pearl/70">
         <a href="#demo" class="hover:text-champagne transition-colors">A·B 실시간 시연</a>
-        <a href="#curation" class="hover:text-champagne transition-colors">공간 연출 프로세스</a>
+        <a href="#process" class="hover:text-champagne transition-colors">설치 프로세스</a>
         <a href="#quote" class="hover:text-champagne transition-colors">투명 견적</a>
         <a href="#consult" class="hover:text-champagne transition-colors">쇼룸 예약</a>
       </nav>
 
       <a href="#consult"
-         class="relative overflow-hidden px-5 py-2.5 rounded-full border border-champagne/60 text-champagne hover:text-obsidian hover:bg-champagne text-xs font-semibold tracking-wider transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.18)]">
-        PRIVATE SHOWROOM
+         class="px-4 py-2 rounded-full border border-champagne/60 text-champagne hover:bg-champagne hover:text-obsidian text-xs font-semibold tracking-wider transition-all">
+        쇼룸 체험 예약
       </a>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="relative min-h-screen pt-28 pb-20 flex items-center overflow-hidden">
-    <!-- Deep Architectural Radial Glows -->
-    <div class="absolute top-1/4 -left-32 w-[560px] h-[560px] rounded-full bg-emeraldDark/70 blur-[130px] pointer-events-none"></div>
-    <div class="absolute bottom-0 right-0 w-[640px] h-[640px] rounded-full bg-champagne/10 blur-[150px] pointer-events-none"></div>
+  <!-- Hero Section (Concise & High-Impact) -->
+  <section class="relative min-h-screen pt-24 pb-16 flex items-center overflow-hidden">
+    <div class="absolute top-1/4 -left-32 w-[500px] h-[500px] rounded-full bg-emeraldDark/70 blur-[130px] pointer-events-none"></div>
+    <div class="absolute bottom-0 right-0 w-[560px] h-[560px] rounded-full bg-champagne/10 blur-[140px] pointer-events-none"></div>
 
-    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-14 items-center relative z-10 w-full">
-      <!-- Left Editorial Copy -->
-      <div class="lg:col-span-5 space-y-7">
-        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-card text-champagneLight text-[11px] tracking-[0.2em] uppercase">
-          <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
-          77" Transparent OLED Art Interior
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-12 items-center relative z-10 w-full">
+      <div class="lg:col-span-5 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-card text-champagneLight text-[11px] tracking-[0.18em] uppercase">
+          77" Transparent OLED Art
         </div>
 
-        <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-light leading-[1.18] tracking-tight">
-          거실의 여백 위에<br />
-          <span class="font-bold text-gold-shimmer">살아 숨 쉬는 명화</span>를<br />
-          건축하다
+        <h1 class="text-4xl sm:text-5xl lg:text-[52px] font-light leading-[1.2] tracking-tight">
+          꺼지면 투명한 유리,<br />
+          켜지면 <span class="font-bold text-gold-shimmer">살아 숨 쉬는 명화</span>
         </h1>
 
         <p class="text-pearl/70 text-base leading-relaxed font-light">
-          전원을 끄면 투명한 유리처럼 거실의 풍경을 그대로 투과시키고, 켜지는 순간 전경과 배경이 분리된 입체적 예술 공간으로 전환됩니다. 당신의 소파 거리와 저녁 조명에 맞춘 하이엔드 투명 디스플레이 인테리어.
+          거실 가구와 채광을 가리지 않는 투명 디스플레이 인테리어.<br />
+          소파 위치와 저녁 조명에 맞춘 입체 작품 연출을 경험하세요.
         </p>
 
-        <div class="pt-2 flex flex-wrap items-center gap-4">
+        <div class="pt-1 flex flex-wrap items-center gap-3.5">
           <a href="#demo"
-             class="px-7 py-4 rounded-full bg-gradient-to-r from-[#C59B27] via-[#E5C158] to-[#C59B27] text-obsidian font-bold text-xs tracking-wider uppercase shadow-[0_10px_30px_rgba(212,175,55,0.3)] hover:scale-[1.03] transition-transform">
-            A · B 실시간 시연 체험
+             class="px-6 py-3.5 rounded-full bg-gradient-to-r from-[#C59B27] via-[#E5C158] to-[#C59B27] text-obsidian font-bold text-xs tracking-wider uppercase shadow-[0_10px_25px_rgba(212,175,55,0.28)] hover:scale-[1.03] transition-transform">
+            A · B 비교 시연하기
           </a>
           <a href="#consult"
-             class="px-7 py-4 rounded-full glass-card hover:border-champagne text-pearl text-xs font-medium tracking-wider uppercase transition-all">
-            쇼룸 2분 체험 예약
+             class="px-6 py-3.5 rounded-full glass-card hover:border-champagne text-pearl text-xs font-medium tracking-wider uppercase transition-all">
+            쇼룸 2분 체험 신청
           </a>
         </div>
 
-        <!-- Subtle Metrics Bar -->
-        <div class="pt-8 border-t border-white/10 grid grid-cols-3 gap-6">
-          <div>
-            <div class="font-display text-xl text-champagne font-semibold">45%</div>
-            <div class="text-[11px] text-pearl/55 mt-1">고투과 투명 유리 패널</div>
+        <!-- 3 Compact Visual Specs -->
+        <div class="pt-6 border-t border-white/10 grid grid-cols-3 gap-4">
+          <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/5">
+            <div class="font-display text-lg text-champagne font-bold">45%</div>
+            <div class="text-xs text-pearl/60 mt-0.5">거실 배경 투과율</div>
           </div>
-          <div>
-            <div class="font-display text-xl text-champagne font-semibold">2-LAYER</div>
-            <div class="text-[11px] text-pearl/55 mt-1">전경 고정 · 배경 깊이 모션</div>
+          <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/5">
+            <div class="font-display text-lg text-champagne font-bold">2-LAYER</div>
+            <div class="text-xs text-pearl/60 mt-0.5">전경·배경 깊이 분리</div>
           </div>
-          <div>
-            <div class="font-display text-xl text-champagne font-semibold">BESPOKE</div>
-            <div class="text-[11px] text-pearl/55 mt-1">리모델링 동시 매립 설계</div>
+          <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/5">
+            <div class="font-display text-lg text-champagne font-bold">1-STOP</div>
+            <div class="text-xs text-pearl/60 mt-0.5">리모델링 매립 시공</div>
           </div>
         </div>
       </div>
 
-      <!-- Right 3D Interactive Transparent Display Showcase -->
+      <!-- Right 3D Transparent OLED Showcase -->
       <div class="lg:col-span-7">
         <div id="hero-tilt-wrapper" class="tilt-stage relative rounded-3xl p-2 glass-card">
-          <!-- Specular Mouse Glare -->
-          <div id="hero-glare" class="absolute inset-0 rounded-3xl pointer-events-none z-30 opacity-60 transition-opacity duration-300"
-               style="background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.16), transparent 60%);">
+          <div id="hero-glare" class="absolute inset-0 rounded-3xl pointer-events-none z-30 opacity-60"
+               style="background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.14), transparent 60%);">
           </div>
 
           <div class="relative rounded-2xl overflow-hidden bg-[#0E1313]">
-            <!-- Top Status Pill Bar -->
-            <div class="px-5 py-3.5 bg-obsidian/90 border-b border-white/10 flex items-center justify-between">
-              <div class="flex items-center gap-2.5">
+            <div class="px-5 py-3 bg-obsidian/90 border-b border-white/10 flex items-center justify-between">
+              <div class="flex items-center gap-2">
                 <span id="hero-dot" class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
-                <span id="hero-label" class="text-xs text-pearl/80 tracking-wide">GALLERY MODE ON · 저녁 소파 휴식</span>
+                <span id="hero-label" class="text-xs text-pearl/80">ART ON · 저녁 거실 연출</span>
               </div>
               <div class="inline-flex rounded-full bg-white/5 p-1 border border-white/10 text-[11px]">
                 <button id="hero-on-btn" onclick="toggleHeroDisplay(true)"
                         class="px-3.5 py-1 rounded-full bg-champagne text-obsidian font-bold transition-all">
-                  ART ON
+                  화면 ON
                 </button>
                 <button id="hero-off-btn" onclick="toggleHeroDisplay(false)"
                         class="px-3.5 py-1 rounded-full text-pearl/70 hover:text-white transition-all">
-                  GLASS OFF
+                  투명 OFF
                 </button>
               </div>
             </div>
 
-            <!-- Living Room + Floating Transparent OLED -->
             <div class="relative aspect-[16/10] w-full overflow-hidden select-none">
-              <!-- Architectural Living Room Behind the Glass -->
+              <!-- Living Room Behind Glass -->
               <svg viewBox="0 0 960 600" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
                 <defs>
                   <linearGradient id="luxuryWall" x1="0" y1="0" x2="0" y2="1">
@@ -299,83 +258,59 @@
                     <stop offset="0%" stop-color="#2A221B" />
                     <stop offset="100%" stop-color="#14100D" />
                   </linearGradient>
-                  <radialGradient id="sconceGlow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#F3E5AB" stop-opacity="0.35" />
-                    <stop offset="100%" stop-color="#F3E5AB" stop-opacity="0" />
-                  </radialGradient>
                 </defs>
                 <rect width="960" height="445" fill="url(#luxuryWall)" />
                 <rect y="445" width="960" height="155" fill="url(#warmFloor)" />
-                <!-- Wall Panel Grooves -->
-                <line x1="180" y1="0" x2="180" y2="445" stroke="#ffffff" stroke-opacity="0.04" />
-                <line x1="480" y1="0" x2="480" y2="445" stroke="#ffffff" stroke-opacity="0.04" />
-                <line x1="780" y1="0" x2="780" y2="445" stroke="#ffffff" stroke-opacity="0.04" />
-                <!-- Ambient Architectural Light -->
-                <circle cx="820" cy="180" r="170" fill="url(#sconceGlow)" />
+                <!-- Floor Lamp -->
+                <circle cx="820" cy="180" r="150" fill="#F3E5AB" opacity="0.16" />
                 <line x1="820" y1="160" x2="820" y2="450" stroke="#D4AF37" stroke-width="2.5" />
-                <ellipse cx="820" cy="450" rx="26" ry="5" fill="#8C7326" />
                 <path d="M792,165 L848,165 L836,125 L804,125 Z" fill="#F3E5AB" />
-                <!-- Designer Bouclé Sofa Behind Glass -->
+                <!-- Sofa -->
                 <rect x="210" y="340" width="540" height="90" rx="22" fill="#323837" />
                 <rect x="230" y="305" width="500" height="55" rx="16" fill="#3E4544" />
                 <rect x="195" y="330" width="34" height="100" rx="12" fill="#282D2C" />
                 <rect x="731" y="330" width="34" height="100" rx="12" fill="#282D2C" />
-                <!-- Travertine Coffee Table -->
+                <!-- Coffee Table -->
                 <ellipse cx="480" cy="495" rx="155" ry="22" fill="#CFC8BC" opacity="0.85" />
                 <rect x="375" y="495" width="10" height="45" fill="#1C1C1C" />
                 <rect x="575" y="495" width="10" height="45" fill="#1C1C1C" />
-                <!-- Sculptural Olive Tree Left -->
+                <!-- Plant -->
                 <rect x="95" y="385" width="44" height="60" rx="6" fill="#5A4A3F" />
                 <circle cx="117" cy="345" r="36" fill="#233830" />
                 <circle cx="96" cy="362" r="24" fill="#1B2C25" />
                 <circle cx="138" cy="358" r="24" fill="#2D473D" />
               </svg>
 
-              <!-- Floating Transparent OLED Glass Frame -->
+              <!-- Transparent OLED Frame -->
               <div class="absolute inset-x-[12%] top-[9%] bottom-[21%] rounded-xl border border-champagne/70 shadow-[0_20px_60px_rgba(0,0,0,0.85)] overflow-hidden">
-                <!-- Art Projection Layer -->
                 <div id="hero-art-canvas" class="absolute inset-0 transition-opacity duration-700 opacity-95 mix-blend-screen">
-                  <svg viewBox="0 0 800 400" class="w-full h-full object-cover animate-sky-pan" preserveAspectRatio="xMidYMid slice">
+                  <svg viewBox="0 0 800 400" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
                     <defs>
                       <radialGradient id="heroGoldStar" cx="50%" cy="50%" r="50%">
                         <stop offset="0%" stop-color="#FFF2CC" stop-opacity="1" />
-                        <stop offset="40%" stop-color="#4EA8DE" stop-opacity="0.6" />
+                        <stop offset="45%" stop-color="#4EA8DE" stop-opacity="0.6" />
                         <stop offset="100%" stop-color="#080A0A" stop-opacity="0" />
-                      </radialGradient>
-                      <radialGradient id="heroMoon" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stop-color="#FFF3B0" stop-opacity="1" />
-                        <stop offset="45%" stop-color="#F4A261" stop-opacity="0.65" />
-                        <stop offset="100%" stop-color="#102542" stop-opacity="0" />
                       </radialGradient>
                     </defs>
                     <rect width="800" height="400" fill="#0C1E38" fill-opacity="0.65" />
-                    <!-- Luminous Sky Currents -->
-                    <path d="M-40,145 Q180,45 370,145 T780,125" fill="none" stroke="#5EA8FF" stroke-width="26" stroke-linecap="round" opacity="0.5" />
-                    <path d="M10,205 Q230,110 440,205 T850,185" fill="none" stroke="#90E0EF" stroke-width="16" stroke-linecap="round" opacity="0.45" />
-                    <!-- Rotating Star Swirls -->
-                    <g class="animate-swirl">
+                    <path d="M-40,145 Q180,45 370,145 T780,125" fill="none" stroke="#5EA8FF" stroke-width="26" stroke-linecap="round" opacity="0.55" class="anim-wave" />
+                    <path d="M10,205 Q230,110 440,205 T850,185" fill="none" stroke="#90E0EF" stroke-width="16" stroke-linecap="round" opacity="0.45" class="anim-wave-delay" />
+                    <g class="anim-swirl">
                       <circle cx="285" cy="140" r="85" fill="url(#heroGoldStar)" />
-                      <circle cx="285" cy="140" r="34" fill="none" stroke="#F3E5AB" stroke-width="3" stroke-dasharray="18 10" opacity="0.8" />
+                      <circle cx="285" cy="140" r="34" fill="none" stroke="#F3E5AB" stroke-width="3.5" stroke-dasharray="20 10" opacity="0.85" />
                     </g>
-                    <circle cx="485" cy="105" r="65" fill="url(#heroGoldStar)" class="animate-star-pulse" />
-                    <circle cx="665" cy="92" r="82" fill="url(#heroMoon)" />
-                    <circle cx="672" cy="90" r="24" fill="#FFE169" />
-                    <!-- Shooting Star -->
-                    <line x1="620" y1="45" x2="690" y2="12" stroke="#FFF3B0" stroke-width="2.5" stroke-linecap="round" class="animate-shooting" />
+                    <circle cx="485" cy="105" r="65" fill="url(#heroGoldStar)" class="anim-star" />
+                    <circle cx="670" cy="92" r="34" fill="#FFB703" opacity="0.9" />
+                    <circle cx="658" cy="86" r="26" fill="#0C1E38" />
+                    <line x1="620" y1="45" x2="690" y2="12" stroke="#FFF3B0" stroke-width="2.5" stroke-linecap="round" class="anim-shoot" />
                   </svg>
-
-                  <!-- Fixed Foreground Cypress Silhouette -->
+                  <!-- Fixed Cypress Tree -->
                   <svg viewBox="0 0 800 400" class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="xMidYMid slice">
-                    <path d="M132,400 C127,305 140,205 162,108 C168,78 174,58 179,45 C184,60 190,88 197,122 C216,212 228,305 224,400 Z"
-                          fill="#06100F" opacity="0.95" />
-                    <path d="M150,400 C147,315 158,225 177,124 C189,225 200,315 198,400 Z"
-                          fill="#0F2624" opacity="0.85" />
+                    <path d="M132,400 C127,305 140,205 162,108 C168,78 174,58 179,45 C184,60 190,88 197,122 C216,212 228,305 224,400 Z" fill="#06100F" opacity="0.95" />
+                    <path d="M150,400 C147,315 158,225 177,124 C189,225 200,315 198,400 Z" fill="#0F2624" opacity="0.85" />
                   </svg>
                 </div>
-
-                <!-- Edge Refraction Line -->
-                <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-white/20 pointer-events-none"></div>
-                <div class="absolute bottom-3 right-3.5 px-3 py-1 rounded-full bg-obsidian/70 border border-champagne/30 text-[10px] tracking-widest text-champagneLight backdrop-blur-md">
+                <div class="absolute bottom-3 right-3.5 px-3 py-1 rounded-full bg-obsidian/70 border border-champagne/30 text-[10px] tracking-widest text-champagneLight">
                   TRANSPARENT OLED 77"
                 </div>
               </div>
@@ -386,71 +321,64 @@
     </div>
   </section>
 
-  <!-- Interactive A/B Split-Screen Prototype Simulator -->
-  <section id="demo" class="py-28 relative border-t border-white/10">
+  <!-- Interactive A/B Split-Screen Prototype Simulator (Fixed Alignment!) -->
+  <section id="demo" class="py-24 relative border-t border-white/10">
     <div class="max-w-7xl mx-auto px-6">
-      <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-champagne">Interactive Split Comparison</span>
-          <h2 class="text-3xl sm:text-5xl font-light mt-3 tracking-tight">
-            원화 정지 감상(<span class="font-semibold text-pearl">A</span>) vs 공간 깊이 연출(<span class="font-semibold text-gold-shimmer">B</span>)
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-champagne">Interactive Prototype</span>
+          <h2 class="text-3xl sm:text-4xl font-light mt-2">
+            A안(정지 원화) vs <span class="font-bold text-gold-shimmer">B안(공간 깊이 연출)</span>
           </h2>
         </div>
-        <p class="text-pearl/65 text-sm max-w-md leading-relaxed">
-          화면 중앙의 <span class="text-champagne font-semibold">골드 분할 슬라이더를 좌우로 드래그</span>해 보세요. 왼쪽은 기존 정지 화면(A), 오른쪽은 전경 나무를 고정하고 밤하늘만 유영하는 공간 연출(B)을 실시간으로 비교합니다.
+        <p class="text-pearl/65 text-sm">
+          투명 화면 위의 <span class="text-champagne font-semibold">골드 핸들을 좌우로 드래그</span>해 두 연출을 직접 비교하세요.
         </p>
       </div>
 
-      <div class="reveal mt-12 grid lg:grid-cols-12 gap-8 items-start">
-        <!-- Interactive Split-Screen Viewport (8 cols) -->
+      <div class="reveal mt-10 grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Viewport (8 cols) -->
         <div class="lg:col-span-8 glass-card rounded-3xl overflow-hidden">
-          <!-- Top Control Header -->
-          <div class="px-6 py-4 bg-obsidian/90 border-b border-white/10 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-              <span id="sim-tpo-badge" class="px-3.5 py-1 rounded-full bg-champagne/20 border border-champagne/50 text-champagneLight text-xs font-semibold">
-                저녁 · 소파 휴식 모드
-              </span>
-              <span class="text-xs text-pearl/50 hidden sm:inline">슬라이더를 좌우로 움직여 비교하세요</span>
-            </div>
+          <div class="px-6 py-3.5 bg-obsidian/90 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+            <span id="sim-tpo-badge" class="px-3 py-1 rounded-full bg-champagne/20 border border-champagne/50 text-champagneLight text-xs font-semibold">
+              저녁 · 소파 휴식 모드
+            </span>
             <div class="text-xs text-pearl/70 font-mono">
-              BRIGHTNESS <span id="val-bright" class="text-champagne">85%</span> · TRANSPARENCY <span id="val-trans" class="text-champagne">45%</span>
+              밝기 <span id="val-bright" class="text-champagne">85%</span> · 투과율 <span id="val-trans" class="text-champagne">45%</span>
             </div>
           </div>
 
-          <!-- Split Stage Container -->
-          <div id="split-stage" class="relative aspect-[16/10] w-full overflow-hidden select-none cursor-ew-resize bg-[#121716]">
-            <!-- 1. Living Room Interior Behind Glass (Always Visible) -->
+          <!-- Room Stage -->
+          <div class="relative aspect-[16/10] w-full overflow-hidden select-none bg-[#121716]">
+            <!-- Living Room Interior Behind Screen -->
             <svg viewBox="0 0 960 600" class="w-full h-full object-cover pointer-events-none" preserveAspectRatio="xMidYMid slice">
-              <!-- Morning Daylight Tint -->
               <rect id="sim-daylight" width="960" height="600" fill="#EAE3D2" opacity="0" class="transition-opacity duration-700" />
-              <!-- Architectural Niche & Console -->
-              <rect x="130" y="85" width="700" height="335" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="2" />
               <rect x="250" y="375" width="460" height="14" rx="4" fill="#4A3B2F" />
               <rect x="290" y="389" width="10" height="65" fill="#2E241D" />
               <rect x="660" y="389" width="10" height="65" fill="#2E241D" />
-              <!-- Sculptural Ceramic Object Behind Glass -->
+              <!-- Ceramic Vase Visible Through Glass -->
               <path d="M575,375 C564,348 567,322 582,308 L598,308 C613,322 616,348 605,375 Z" fill="#DCD4C6" opacity="0.85" />
               <path d="M590,308 Q606,274 624,258 M590,308 Q574,280 560,266" stroke="#5A7A63" stroke-width="3" fill="none" />
-              <!-- Foreground Sofa -->
+              <!-- Sofa -->
               <rect x="160" y="435" width="640" height="115" rx="24" fill="#252A29" />
               <rect x="185" y="402" width="590" height="58" rx="16" fill="#313837" />
-              <!-- Warm Floor Lamp -->
+              <!-- Stand Lamp -->
               <circle cx="845" cy="175" r="110" fill="#F3E5AB" opacity="0.14" />
               <line x1="845" y1="175" x2="845" y2="520" stroke="#D4AF37" stroke-width="2.5" />
               <path d="M818,180 L872,180 L860,140 L830,140 Z" fill="#F3E5AB" />
             </svg>
 
-            <!-- 2. Transparent OLED Screen Panel -->
-            <div class="absolute inset-x-[12%] top-[9%] bottom-[21%] rounded-xl border border-champagne/70 shadow-[0_25px_70px_rgba(0,0,0,0.9)] overflow-hidden pointer-events-none">
-              <!-- Transparency Backing Layer -->
-              <div id="sim-glass-tint" class="absolute inset-0 bg-[#070E0D] transition-opacity duration-300" style="opacity: 0.55;"></div>
+            <!-- Exact Coordinate Container for Transparent OLED Screen + Split Handle -->
+            <div id="screen-viewport" class="absolute inset-x-[12%] top-[9%] bottom-[21%] rounded-xl border border-champagne/80 shadow-[0_25px_70px_rgba(0,0,0,0.9)] overflow-hidden cursor-ew-resize">
+              <!-- Dark Tint Controlled by Transparency -->
+              <div id="sim-glass-tint" class="absolute inset-0 bg-[#070E0D] transition-opacity duration-300 pointer-events-none" style="opacity: 0.55;"></div>
 
               <!-- Artwork Brightness Wrapper -->
-              <div id="sim-art-wrapper" class="absolute inset-0 transition-opacity duration-500" style="opacity: 0.85;">
+              <div id="sim-art-wrapper" class="absolute inset-0 transition-opacity duration-500 pointer-events-none" style="opacity: 0.85;">
 
-                <!-- LAYER B (Full Background: Animated Spatial Depth Version) -->
+                <!-- RIGHT SIDE (B안: Animated Spatial Depth Sky) -->
                 <div id="layer-b-container" class="absolute inset-0">
-                  <svg viewBox="0 0 800 400" class="w-full h-full object-cover animate-sky-pan" preserveAspectRatio="xMidYMid slice">
+                  <svg viewBox="0 0 800 400" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
                     <defs>
                       <radialGradient id="bSwirl" cx="50%" cy="50%" r="50%">
                         <stop offset="0%" stop-color="#FFF2CC" stop-opacity="0.95" />
@@ -458,126 +386,123 @@
                         <stop offset="100%" stop-color="#080A0A" stop-opacity="0" />
                       </radialGradient>
                     </defs>
-                    <rect width="800" height="400" fill="#0A1931" fill-opacity="0.7" />
-                    <path d="M-30,140 Q190,35 390,140 T810,120" fill="none" stroke="#4EA8DE" stroke-width="28" stroke-linecap="round" opacity="0.55" />
-                    <path d="M10,205 Q230,115 450,205 T850,185" fill="none" stroke="#90E0EF" stroke-width="18" stroke-linecap="round" opacity="0.48" />
-                    <g class="animate-swirl">
+                    <rect width="800" height="400" fill="#0A1931" fill-opacity="0.72" />
+                    <!-- Flowing Sky Currents -->
+                    <path d="M-30,140 Q190,35 390,140 T810,120" fill="none" stroke="#4EA8DE" stroke-width="28" stroke-linecap="round" opacity="0.58" class="anim-wave" />
+                    <path d="M10,205 Q230,115 450,205 T850,185" fill="none" stroke="#90E0EF" stroke-width="18" stroke-linecap="round" opacity="0.5" class="anim-wave-delay" />
+                    <!-- Rotating Star Swirl -->
+                    <g class="anim-swirl">
                       <circle cx="280" cy="135" r="88" fill="url(#bSwirl)" />
-                      <path d="M245,135 C245,92 315,92 315,135 C315,178 232,178 232,135" fill="none" stroke="#FFD166" stroke-width="7" stroke-linecap="round" opacity="0.85" />
+                      <path d="M245,135 C245,92 315,92 315,135 C315,178 232,178 232,135" fill="none" stroke="#FFD166" stroke-width="7.5" stroke-linecap="round" opacity="0.9" />
                     </g>
-                    <circle cx="490" cy="105" r="65" fill="url(#bSwirl)" class="animate-star-pulse" />
-                    <circle cx="670" cy="92" r="34" fill="#FFB703" opacity="0.9" />
-                    <circle cx="658" cy="86" r="26" fill="#0F2342" />
-                    <line x1="610" y1="45" x2="680" y2="12" stroke="#FFF3B0" stroke-width="2.5" stroke-linecap="round" class="animate-shooting" />
+                    <!-- Pulsing Star -->
+                    <circle cx="490" cy="105" r="65" fill="url(#bSwirl)" class="anim-star" />
+                    <!-- Crescent Moon (Aligned position with Layer A!) -->
+                    <circle cx="670" cy="92" r="34" fill="#FFB703" opacity="0.92" />
+                    <circle cx="658" cy="86" r="26" fill="#0E213E" />
+                    <!-- Shooting Star -->
+                    <line x1="610" y1="45" x2="680" y2="12" stroke="#FFF3B0" stroke-width="2.5" stroke-linecap="round" class="anim-shoot" />
                     <path d="M0,330 Q220,285 450,325 T800,310 L800,400 L0,400 Z" fill="#0F2342" opacity="0.85" />
                   </svg>
                 </div>
 
-                <!-- LAYER A (Clipped Left Side: Static Original Painting Version) -->
+                <!-- LEFT SIDE (A안: Static Original Painting - Clipped to match divider 1:1) -->
                 <div id="layer-a-clip" class="absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
                   <svg viewBox="0 0 800 400" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
-                    <rect width="800" height="400" fill="#0A1931" fill-opacity="0.7" />
-                    <path d="M-30,140 Q190,35 390,140 T810,120" fill="none" stroke="#4EA8DE" stroke-width="28" stroke-linecap="round" opacity="0.55" />
-                    <path d="M10,205 Q230,115 450,205 T850,185" fill="none" stroke="#90E0EF" stroke-width="18" stroke-linecap="round" opacity="0.48" />
+                    <rect width="800" height="400" fill="#0A1931" fill-opacity="0.72" />
+                    <path d="M-30,140 Q190,35 390,140 T810,120" fill="none" stroke="#4EA8DE" stroke-width="28" stroke-linecap="round" opacity="0.58" />
+                    <path d="M10,205 Q230,115 450,205 T850,185" fill="none" stroke="#90E0EF" stroke-width="18" stroke-linecap="round" opacity="0.5" />
                     <circle cx="280" cy="135" r="88" fill="url(#bSwirl)" />
-                    <path d="M245,135 C245,92 315,92 315,135 C315,178 232,178 232,135" fill="none" stroke="#FFD166" stroke-width="7" stroke-linecap="round" opacity="0.85" />
+                    <path d="M245,135 C245,92 315,92 315,135 C315,178 232,178 232,135" fill="none" stroke="#FFD166" stroke-width="7.5" stroke-linecap="round" opacity="0.9" />
                     <circle cx="490" cy="105" r="65" fill="url(#bSwirl)" />
-                    <circle cx="670" cy="92" r="34" fill="#FFB703" opacity="0.9" />
-                    <circle cx="658" cy="86" r="26" fill="#0F2342" />
+                    <circle cx="670" cy="92" r="34" fill="#FFB703" opacity="0.92" />
+                    <circle cx="658" cy="86" r="26" fill="#0E213E" />
                     <path d="M0,330 Q220,285 450,325 T800,310 L800,400 L0,400 Z" fill="#0F2342" opacity="0.85" />
                   </svg>
                 </div>
 
-                <!-- FIXED FOREGROUND CYPRESS TREE (Shared Anchor for Depth) -->
+                <!-- FIXED FOREGROUND CYPRESS TREE (Shared Anchor) -->
                 <svg viewBox="0 0 800 400" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
-                  <path d="M130,400 C125,305 138,205 160,105 C166,75 172,55 177,42 C182,58 188,85 195,120 C214,210 226,305 222,400 Z"
-                        fill="#06100F" />
-                  <path d="M148,400 C145,315 156,225 175,122 C187,225 198,315 196,400 Z"
-                        fill="#102927" opacity="0.85" />
+                  <path d="M130,400 C125,305 138,205 160,105 C166,75 172,55 177,42 C182,58 188,85 195,120 C214,210 226,305 222,400 Z" fill="#06100F" />
+                  <path d="M148,400 C145,315 156,225 175,122 C187,225 198,315 196,400 Z" fill="#102927" opacity="0.85" />
                 </svg>
               </div>
 
-              <!-- Corner Labels inside Display -->
-              <div class="absolute top-3 left-3 px-2.5 py-1 rounded bg-obsidian/75 border border-white/15 text-[10px] text-pearl/80 backdrop-blur-sm">
+              <!-- Corner Badges -->
+              <div class="absolute top-3 left-3 px-2.5 py-1 rounded bg-obsidian/80 border border-white/15 text-[11px] text-pearl/85 pointer-events-none">
                 A안 · 원화 정지
               </div>
-              <div class="absolute top-3 right-3 px-2.5 py-1 rounded bg-obsidian/75 border border-champagne/50 text-[10px] text-champagneLight backdrop-blur-sm">
+              <div class="absolute top-3 right-3 px-2.5 py-1 rounded bg-obsidian/80 border border-champagne/60 text-[11px] text-champagneLight pointer-events-none">
                 B안 · 공간 깊이 연출
               </div>
-            </div>
 
-            <!-- 3. Interactive Vertical Split Handle -->
-            <div id="split-divider" class="absolute inset-y-0 left-1/2 w-0.5 bg-gradient-to-b from-transparent via-champagne to-transparent shadow-[0_0_15px_#D4AF37] pointer-events-none" style="left: 50%;">
-              <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-obsidian/90 border-2 border-champagne flex items-center justify-center shadow-[0_0_25px_rgba(212,175,55,0.6)]">
-                <svg class="w-4 h-4 text-champagne" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l-3 3 3 3m8-6l3 3-3 3" />
-                </svg>
+              <!-- Vertical Divider Line & Handle (Inside screen-viewport so 50% = exact 50%!) -->
+              <div id="split-divider" class="absolute inset-y-0 w-0.5 bg-champagne shadow-[0_0_15px_#D4AF37] pointer-events-none" style="left: 50%;">
+                <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-obsidian/95 border-2 border-champagne flex items-center justify-center shadow-[0_0_20px_rgba(212,175,55,0.7)]">
+                  <svg class="w-4 h-4 text-champagne" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l-3 3 3 3m8-6l3 3-3 3" />
+                  </svg>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Right Control Deck (4 cols) -->
-        <div class="lg:col-span-4 space-y-5">
-          <!-- Quick View Presets -->
-          <div class="glass-card p-6 rounded-3xl">
-            <div class="flex items-center justify-between mb-4">
-              <h3 class="text-xs font-bold uppercase tracking-widest text-champagne">1. 비교 뷰 원클릭 전환</h3>
-              <span class="text-[11px] text-pearl/50">A · 분할 · B</span>
-            </div>
-            <div class="grid grid-cols-3 gap-2.5">
+        <!-- Right Controls (4 cols - Clean & Scannable) -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="glass-card p-5 rounded-3xl">
+            <div class="text-xs font-bold uppercase tracking-widest text-champagne mb-3">1. 화면 분할 선택</div>
+            <div class="grid grid-cols-3 gap-2">
               <button onclick="setSplitRatio(100)" id="view-a"
-                      class="py-3 px-2 rounded-xl border border-white/10 hover:border-champagne/60 text-xs font-medium transition-all">
+                      class="py-2.5 rounded-xl border border-white/10 hover:border-champagne/60 text-xs font-medium transition-all">
                 A안 전체
               </button>
               <button onclick="setSplitRatio(50)" id="view-split"
-                      class="py-3 px-2 rounded-xl border border-champagne bg-champagne/20 text-champagneLight text-xs font-bold transition-all">
+                      class="py-2.5 rounded-xl border border-champagne bg-champagne/20 text-champagneLight text-xs font-bold transition-all">
                 50:50 비교
               </button>
               <button onclick="setSplitRatio(0)" id="view-b"
-                      class="py-3 px-2 rounded-xl border border-white/10 hover:border-champagne/60 text-xs font-medium transition-all">
+                      class="py-2.5 rounded-xl border border-white/10 hover:border-champagne/60 text-xs font-medium transition-all">
                 B안 전체
               </button>
             </div>
           </div>
 
-          <!-- TPO Daily Routine Presets -->
-          <div class="glass-card p-6 rounded-3xl">
-            <h3 class="text-xs font-bold uppercase tracking-widest text-champagne mb-4">2. 하루의 흐름 (TPO 거실 조명)</h3>
-            <div class="space-y-2.5">
+          <div class="glass-card p-5 rounded-3xl">
+            <div class="text-xs font-bold uppercase tracking-widest text-champagne mb-3">2. 시간대별 모드 (TPO)</div>
+            <div class="space-y-2">
               <button onclick="setTPOMode('morning')" id="tpo-btn-morning"
-                      class="w-full p-3.5 rounded-2xl border border-white/10 hover:border-champagne/50 flex items-center justify-between text-left transition-all">
+                      class="w-full p-3 rounded-2xl border border-white/10 hover:border-champagne/50 flex items-center justify-between text-left transition-all">
                 <div>
                   <div class="text-sm font-semibold text-pearl">아침 · 외출 준비</div>
-                  <div class="text-[11px] text-pearl/55 mt-0.5">화면 OFF · 투명 유리 상태로 공간 개방</div>
+                  <div class="text-[11px] text-pearl/55">화면 OFF · 투명 유리 상태</div>
                 </div>
-                <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-white/5 text-pearl/70">OFF</span>
+                <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-white/5 text-pearl/70">OFF</span>
               </button>
 
               <button onclick="setTPOMode('evening')" id="tpo-btn-evening"
-                      class="w-full p-3.5 rounded-2xl border border-champagne bg-champagne/15 flex items-center justify-between text-left transition-all">
+                      class="w-full p-3 rounded-2xl border border-champagne bg-champagne/15 flex items-center justify-between text-left transition-all">
                 <div>
                   <div class="text-sm font-semibold text-champagneLight">저녁 · 소파 휴식</div>
-                  <div class="text-[11px] text-pearl/75 mt-0.5">야경 ON · 전경 고정 · 배경 하늘 유영</div>
+                  <div class="text-[11px] text-pearl/75">야경 ON · 나무 고정 · 하늘 유영</div>
                 </div>
-                <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-champagne text-obsidian font-bold">85% ON</span>
+                <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-champagne text-obsidian font-bold">85% ON</span>
               </button>
 
               <button onclick="setTPOMode('night')" id="tpo-btn-night"
-                      class="w-full p-3.5 rounded-2xl border border-white/10 hover:border-champagne/50 flex items-center justify-between text-left transition-all">
+                      class="w-full p-3 rounded-2xl border border-white/10 hover:border-champagne/50 flex items-center justify-between text-left transition-all">
                 <div>
                   <div class="text-sm font-semibold text-pearl">밤 · 취침 전</div>
-                  <div class="text-[11px] text-pearl/55 mt-0.5">모션 정지 · 눈이 편안한 25% 은은한 조도</div>
+                  <div class="text-[11px] text-pearl/55">움직임 정지 · 은은한 무드등 조도</div>
                 </div>
-                <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-white/5 text-pearl/70">25% PAUSE</span>
+                <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-white/5 text-pearl/70">25% PAUSE</span>
               </button>
             </div>
           </div>
 
-          <!-- Fine-Tuning Sliders -->
-          <div class="glass-card p-6 rounded-3xl space-y-4">
+          <div class="glass-card p-5 rounded-3xl space-y-3.5">
             <div class="flex items-center justify-between">
-              <h3 class="text-xs font-bold uppercase tracking-widest text-champagne">3. 조도 · 투과율 커스텀</h3>
+              <span class="text-xs font-bold uppercase tracking-widest text-champagne">3. 밝기 · 투과율 조절</span>
               <button id="motion-toggle-btn" onclick="toggleSimPlay()"
                       class="px-3 py-1 rounded-full border border-champagne/40 text-[11px] text-champagneLight hover:bg-champagne hover:text-obsidian transition-colors">
                 모션 일시정지
@@ -585,16 +510,16 @@
             </div>
 
             <div>
-              <div class="flex justify-between text-xs mb-2">
-                <span class="text-pearl/70">작품 발광 밝기</span>
+              <div class="flex justify-between text-xs mb-1.5">
+                <span class="text-pearl/70">작품 밝기</span>
                 <span id="slider-bright-text" class="font-mono text-champagne">85%</span>
               </div>
               <input id="range-bright" type="range" min="0" max="100" value="85" oninput="changeBrightness(this.value)" class="w-full" />
             </div>
 
             <div>
-              <div class="flex justify-between text-xs mb-2">
-                <span class="text-pearl/70">거실 배경 투과율</span>
+              <div class="flex justify-between text-xs mb-1.5">
+                <span class="text-pearl/70">뒤쪽 거실 투과율</span>
                 <span id="slider-trans-text" class="font-mono text-champagne">45%</span>
               </div>
               <input id="range-trans" type="range" min="15" max="90" value="45" oninput="changeTransparency(this.value)" class="w-full" />
@@ -605,36 +530,45 @@
     </div>
   </section>
 
-  <!-- Spatial Curation 3-Step Experience -->
-  <section id="curation" class="py-28 bg-gradient-to-b from-obsidian via-emeraldDark/45 to-obsidian border-t border-white/10">
+  <!-- Concise 3-Step Process -->
+  <section id="process" class="py-24 bg-gradient-to-b from-obsidian via-emeraldDark/40 to-obsidian border-t border-white/10">
     <div class="max-w-7xl mx-auto px-6">
-      <div class="reveal text-center max-w-2xl mx-auto">
-        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-champagne">Bespoke Installation</span>
-        <h2 class="text-3xl sm:text-5xl font-light mt-3">거실 건축과 하나가 되는 3단계 여정</h2>
+      <div class="reveal text-center max-w-xl mx-auto">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-champagne">How It Works</span>
+        <h2 class="text-3xl sm:text-4xl font-light mt-2">상담부터 거실 설치까지 3단계</h2>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-8 mt-16">
-        <div class="reveal glass-card p-8 rounded-3xl hover:-translate-y-2 transition-transform duration-500">
-          <div class="font-display text-4xl text-gold-shimmer font-bold">01</div>
-          <h3 class="text-xl font-semibold mt-5 text-pearl">쇼룸 2분 프라이빗 시연</h3>
-          <p class="text-sm text-pearl/65 mt-3 leading-relaxed font-light">
-            거실 채광과 소파 거리가 재현된 인테리어 쇼룸에서 A안(정지 원화)과 B안(전경·배경 분리 연출)을 직접 비교하며 공간감과 편안함을 검증합니다.
+      <div class="grid md:grid-cols-3 gap-6 mt-12">
+        <div class="reveal glass-card p-7 rounded-3xl">
+          <div class="flex items-center justify-between">
+            <span class="font-display text-3xl text-gold-shimmer font-bold">01</span>
+            <span class="text-[11px] px-2.5 py-1 rounded-full bg-white/5 text-champagneLight">쇼룸 체험</span>
+          </div>
+          <h3 class="text-lg font-semibold mt-4 text-pearl">A·B 연출 2분 비교</h3>
+          <p class="text-sm text-pearl/65 mt-2 leading-relaxed font-light">
+            거실 조명과 동일한 쇼룸에서 정지 원화(A)와 깊이감 연출(B)을 직접 보고 선호 스타일을 선택합니다.
           </p>
         </div>
 
-        <div class="reveal glass-card p-8 rounded-3xl hover:-translate-y-2 transition-transform duration-500" style="transition-delay: 120ms;">
-          <div class="font-display text-4xl text-gold-shimmer font-bold">02</div>
-          <h3 class="text-xl font-semibold mt-5 text-pearl">리모델링 동시 매립 시공</h3>
-          <p class="text-sm text-pearl/65 mt-3 leading-relaxed font-light">
-            제휴 인테리어 파트너와 함께 거실 공사 단계에서 전원·컨트롤 박스 매립 위치까지 일괄 설계해 투명 유리의 개방감을 극대화합니다.
+        <div class="reveal glass-card p-7 rounded-3xl" style="transition-delay: 100ms;">
+          <div class="flex items-center justify-between">
+            <span class="font-display text-3xl text-gold-shimmer font-bold">02</span>
+            <span class="text-[11px] px-2.5 py-1 rounded-full bg-white/5 text-champagneLight">맞춤 시공</span>
+          </div>
+          <h3 class="text-lg font-semibold mt-4 text-pearl">리모델링 동시 매립</h3>
+          <p class="text-sm text-pearl/65 mt-2 leading-relaxed font-light">
+            제휴 인테리어 업체와 협업해 거실 공사 단계에서 전원·배선을 깔끔하게 매립 시공합니다.
           </p>
         </div>
 
-        <div class="reveal glass-card p-8 rounded-3xl hover:-translate-y-2 transition-transform duration-500" style="transition-delay: 240ms;">
-          <div class="font-display text-4xl text-gold-shimmer font-bold">03</div>
-          <h3 class="text-xl font-semibold mt-5 text-pearl">구성원별 맞춤 프리셋 전환</h3>
-          <p class="text-sm text-pearl/65 mt-3 leading-relaxed font-light">
-            가족 구성원 각자가 선호하는 명화 컬렉션과 밝기·모션 속도를 저장해 두고, 아침·저녁·취침 전 원터치로 거실의 무드를 바꿉니다.
+        <div class="reveal glass-card p-7 rounded-3xl" style="transition-delay: 200ms;">
+          <div class="flex items-center justify-between">
+            <span class="font-display text-3xl text-gold-shimmer font-bold">03</span>
+            <span class="text-[11px] px-2.5 py-1 rounded-full bg-white/5 text-champagneLight">일상 감상</span>
+          </div>
+          <h3 class="text-lg font-semibold mt-4 text-pearl">가족 맞춤 프리셋 전환</h3>
+          <p class="text-sm text-pearl/65 mt-2 leading-relaxed font-light">
+            구성원별 선호 명화와 밝기 설정을 저장해 시간대에 따라 원터치로 거실 분위기를 바꿉니다.
           </p>
         </div>
       </div>
@@ -642,87 +576,78 @@
   </section>
 
   <!-- Itemized Transparent Quote Simulator -->
-  <section id="quote" class="py-28 border-t border-white/10">
+  <section id="quote" class="py-24 border-t border-white/10">
     <div class="max-w-5xl mx-auto px-6">
-      <div class="reveal text-center max-w-2xl mx-auto">
-        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-champagne">Transparent Estimate</span>
-        <h2 class="text-3xl sm:text-5xl font-light mt-3">항목별 투명 견적 시뮬레이터</h2>
-        <p class="text-pearl/65 mt-3 text-sm sm:text-base font-light">
-          기기비·시공 세팅비·작품 콘텐츠 사용료를 투명하게 분리하여 결제 전 합리적으로 비교할 수 있습니다.
+      <div class="reveal text-center max-w-xl mx-auto">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-champagne">Transparent Quote</span>
+        <h2 class="text-3xl sm:text-4xl font-light mt-2">항목별 투명 견적 계산기</h2>
+        <p class="text-pearl/65 mt-2 text-sm font-light">
+          기기비·시공비·작품 비용을 투명하게 분리해 미리 비교해 보세요.
         </p>
       </div>
 
-      <div class="reveal mt-14 glass-card rounded-3xl p-8 sm:p-12 grid md:grid-cols-12 gap-10 items-center">
-        <div class="md:col-span-7 space-y-7">
+      <div class="reveal mt-12 glass-card rounded-3xl p-7 sm:p-10 grid md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-7 space-y-6">
           <div>
-            <label class="block text-xs font-bold uppercase tracking-widest text-champagne mb-3">1. 디스플레이 패널 선택</label>
-            <div class="grid grid-cols-2 gap-3.5">
+            <label class="block text-xs font-bold uppercase tracking-widest text-champagne mb-2.5">1. 디스플레이 사양</label>
+            <div class="grid grid-cols-2 gap-3">
               <button type="button" id="q-btn-77" onclick="choosePanel('77')"
-                      class="p-4 rounded-2xl border border-champagne bg-champagne/15 text-left transition-all">
+                      class="p-3.5 rounded-2xl border border-champagne bg-champagne/15 text-left transition-all">
                 <div class="text-sm font-bold text-champagneLight">77형 투명 OLED</div>
-                <div class="text-xs text-pearl/65 mt-1">거실 메인 아트월 표준</div>
+                <div class="text-xs text-pearl/60 mt-0.5">거실 메인 아트월용</div>
               </button>
               <button type="button" id="q-btn-55" onclick="choosePanel('55')"
-                      class="p-4 rounded-2xl border border-white/15 hover:border-champagne/60 text-left transition-all">
+                      class="p-3.5 rounded-2xl border border-white/15 hover:border-champagne/60 text-left transition-all">
                 <div class="text-sm font-bold text-pearl">55형 투명 OLED</div>
-                <div class="text-xs text-pearl/65 mt-1">공간 파티션 · 서재용</div>
+                <div class="text-xs text-pearl/60 mt-0.5">파티션 · 서재용</div>
               </button>
             </div>
           </div>
 
           <div>
-            <label class="block text-xs font-bold uppercase tracking-widest text-champagne mb-3">2. 현장 시공 및 조도 세팅</label>
+            <label class="block text-xs font-bold uppercase tracking-widest text-champagne mb-2.5">2. 설치 방식</label>
             <select id="q-install-select" onchange="updateEstimate()"
-                    class="w-full p-4 rounded-2xl border border-white/15 bg-obsidian/90 text-pearl text-sm focus:outline-none focus:border-champagne">
-              <option value="remodel">거실 리모델링 동시 시공 · 매립 배선 세팅 (280만 원)</option>
-              <option value="stand">기존 거실 스탠드형 설치 · 현장 조도 캘리브레이션 (150만 원)</option>
+                    class="w-full p-3.5 rounded-2xl border border-white/15 bg-obsidian/90 text-pearl text-sm focus:outline-none focus:border-champagne">
+              <option value="remodel">거실 리모델링 동시 시공 · 매립 배선 (280만 원)</option>
+              <option value="stand">기존 거실 스탠드 설치 · 조도 세팅 (150만 원)</option>
             </select>
           </div>
 
           <div>
-            <div class="flex justify-between text-xs font-bold uppercase tracking-widest mb-3">
-              <span class="text-champagne">3. 추가 공간연출 명화 (기본 야경 1점 포함)</span>
+            <div class="flex justify-between text-xs font-bold uppercase tracking-widest mb-2.5">
+              <span class="text-champagne">3. 추가 작품 (기본 야경 1점 포함)</span>
               <span id="q-extra-label" class="text-champagneLight">+ 0점 (건별 45만 원)</span>
             </div>
             <input id="q-extra-range" type="range" min="0" max="5" value="0" oninput="updateEstimate()" class="w-full" />
-            <div class="flex justify-between text-[11px] text-pearl/45 mt-2 font-mono">
-              <span>BASE (1)</span>
-              <span>+1</span>
-              <span>+2</span>
-              <span>+3</span>
-              <span>+4</span>
-              <span>+5</span>
-            </div>
           </div>
         </div>
 
-        <!-- Estimate Summary Box -->
-        <div class="md:col-span-5 bg-obsidian/90 border border-champagne/30 p-8 rounded-2xl space-y-5">
-          <div class="text-xs uppercase tracking-[0.2em] text-champagne font-semibold">ITEMIZED BREAKDOWN</div>
-          <div class="space-y-3 text-sm border-b border-white/10 pb-5">
+        <div class="md:col-span-5 bg-obsidian/90 border border-champagne/30 p-7 rounded-2xl space-y-4">
+          <div class="text-xs uppercase tracking-[0.18em] text-champagne font-semibold">예상 견적 내역</div>
+          <div class="space-y-2.5 text-sm border-b border-white/10 pb-4">
             <div class="flex justify-between">
-              <span class="text-pearl/65">기기 조달 비용</span>
+              <span class="text-pearl/65">기기 조달비</span>
               <span id="out-device" class="font-mono text-pearl">7,500만 원</span>
             </div>
             <div class="flex justify-between">
-              <span class="text-pearl/65">시공 · 현장 조도 세팅</span>
+              <span class="text-pearl/65">시공 · 조도 세팅</span>
               <span id="out-install" class="font-mono text-pearl">280만 원</span>
             </div>
             <div class="flex justify-between">
-              <span class="text-pearl/65">기본 야경 1점 (전경·배경 분리)</span>
-              <span class="text-champagne font-semibold">INCLUDED</span>
+              <span class="text-pearl/65">기본 야경 1점</span>
+              <span class="text-champagne font-semibold">기본 포함</span>
             </div>
             <div class="flex justify-between">
-              <span class="text-pearl/65">추가 작품 사용료</span>
+              <span class="text-pearl/65">추가 작품</span>
               <span id="out-art" class="font-mono text-pearl">0만 원</span>
             </div>
           </div>
-          <div class="flex items-baseline justify-between pt-1">
-            <span class="text-xs text-pearl/60">예상 총 견적 (VAT 별도)</span>
-            <span id="out-total" class="text-3xl font-bold text-gold-shimmer">7,780만 원</span>
+          <div class="flex items-baseline justify-between">
+            <span class="text-xs text-pearl/60">예상 합계 (VAT 별도)</span>
+            <span id="out-total" class="text-2xl font-bold text-gold-shimmer">7,780만 원</span>
           </div>
           <a href="#consult" onclick="applyEstimateToConsult()"
-             class="block w-full text-center py-3.5 rounded-xl bg-champagne hover:bg-champagneLight text-obsidian font-bold text-xs tracking-wider uppercase transition-colors">
+             class="block w-full text-center py-3 rounded-xl bg-champagne hover:bg-champagneLight text-obsidian font-bold text-xs tracking-wider uppercase transition-colors">
             이 구성으로 상담 신청
           </a>
         </div>
@@ -730,137 +655,105 @@
     </div>
   </section>
 
-  <!-- Showroom Experience & Consultation Form -->
-  <section id="consult" class="py-28 bg-gradient-to-t from-emeraldDark/40 to-obsidian border-t border-white/10">
-    <div class="max-w-4xl mx-auto px-6">
-      <div class="reveal text-center max-w-xl mx-auto">
-        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-champagne">Private Showroom & Inquiry</span>
-        <h2 class="text-3xl sm:text-5xl font-light mt-3">쇼룸 시연 예약 및 설치 상담</h2>
-        <p class="text-pearl/65 mt-3 text-sm sm:text-base font-light">
-          거실 리모델링을 앞두고 계신다면 인테리어 쇼룸에서 A·B 연출을 직접 비교 체험하고 우리 집 거실 치수에 맞춘 상담을 받아보세요.
-        </p>
+  <!-- Showroom & Consultation Form -->
+  <section id="consult" class="py-24 bg-gradient-to-t from-emeraldDark/40 to-obsidian border-t border-white/10">
+    <div class="max-w-3xl mx-auto px-6">
+      <div class="reveal text-center">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-champagne">Showroom & Inquiry</span>
+        <h2 class="text-3xl sm:text-4xl font-light mt-2">쇼룸 시연 예약 및 설치 상담</h2>
       </div>
 
-      <form onsubmit="submitBooking(event)"
-            class="reveal mt-12 glass-card p-8 sm:p-12 rounded-3xl space-y-6">
-        <div class="grid sm:grid-cols-2 gap-6">
+      <form onsubmit="submitBooking(event)" class="reveal mt-10 glass-card p-7 sm:p-10 rounded-3xl space-y-5">
+        <div class="grid sm:grid-cols-2 gap-5">
           <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-champagne mb-2">신청자 성함 *</label>
+            <label class="block text-xs font-semibold text-champagne mb-1.5">성함 *</label>
             <input type="text" id="in-name" required placeholder="예: 김서연"
-                   class="w-full px-4 py-3.5 rounded-xl bg-obsidian/80 border border-white/15 focus:outline-none focus:border-champagne text-sm text-pearl" />
+                   class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/15 focus:outline-none focus:border-champagne text-sm text-pearl" />
           </div>
           <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-champagne mb-2">연락처 *</label>
+            <label class="block text-xs font-semibold text-champagne mb-1.5">연락처 *</label>
             <input type="tel" id="in-phone" required placeholder="010-0000-0000"
-                   class="w-full px-4 py-3.5 rounded-xl bg-obsidian/80 border border-white/15 focus:outline-none focus:border-champagne text-sm text-pearl" />
+                   class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/15 focus:outline-none focus:border-champagne text-sm text-pearl" />
           </div>
         </div>
 
-        <div class="grid sm:grid-cols-2 gap-6">
+        <div class="grid sm:grid-cols-2 gap-5">
           <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-champagne mb-2">상담 · 체험 유형</label>
+            <label class="block text-xs font-semibold text-champagne mb-1.5">상담 유형</label>
             <select id="in-type"
-                    class="w-full px-4 py-3.5 rounded-xl bg-obsidian/80 border border-white/15 focus:outline-none focus:border-champagne text-sm text-pearl">
-              <option value="인테리어 쇼룸 2분 A/B 시연 체험">인테리어 쇼룸 2분 A/B 시연 체험</option>
-              <option value="거실 리모델링 동시 설치 · 현장 상담">거실 리모델링 동시 설치 · 현장 상담</option>
-              <option value="항목별 상세 견적 및 작품 카탈로그 요청">항목별 상세 견적 및 작품 카탈로그 요청</option>
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/15 focus:outline-none focus:border-champagne text-sm text-pearl">
+              <option value="인테리어 쇼룸 2분 A/B 시연">인테리어 쇼룸 2분 A/B 시연</option>
+              <option value="거실 리모델링 동시 설치 상담">거실 리모델링 동시 설치 상담</option>
+              <option value="상세 견적 및 작품 카탈로그 문의">상세 견적 및 작품 카탈로그 문의</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-champagne mb-2">거실 공사 · 입주 예정 시기</label>
-            <select id="in-timing"
-                    class="w-full px-4 py-3.5 rounded-xl bg-obsidian/80 border border-white/15 focus:outline-none focus:border-champagne text-sm text-pearl">
-              <option value="1개월 이내">1개월 이내</option>
-              <option value="1~3개월 이내 (인테리어 설계 중)" selected>1~3개월 이내 (인테리어 설계 중)</option>
-              <option value="3~6개월 이내">3~6개월 이내</option>
-              <option value="시기 미정 · 쇼룸 먼저 체험 희망">시기 미정 · 쇼룸 먼저 체험 희망</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Simulator Preference Capture -->
-        <div class="p-5 rounded-2xl bg-obsidian/60 border border-champagne/25 grid sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs text-pearl/70 mb-1.5">시뮬레이터 선호 연출 방식</label>
+            <label class="block text-xs font-semibold text-champagne mb-1.5">선호 연출 방식</label>
             <select id="in-pref"
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-pearl">
-              <option value="B안 · 공간 깊이 연출">B안 · 공간 깊이 연출 (전경 고정 · 배경 이동)</option>
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/15 focus:outline-none focus:border-champagne text-sm text-pearl">
+              <option value="B안 · 공간 깊이 연출">B안 · 공간 깊이 연출 (전경 고정 · 배경 유영)</option>
               <option value="A안 · 원화 정지 감상">A안 · 원화 정지 감상</option>
-              <option value="쇼룸 실물 비교 후 결정">쇼룸 실물 비교 후 결정</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs text-pearl/70 mb-1.5">공간감 · 시각적 편안함 평가</label>
-            <select id="in-rating"
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-pearl">
-              <option value="5점 (매우 만족)">★★★★★ 5점 — 거실에 깊이감을 더해줌</option>
-              <option value="4점 (만족)">★★★★☆ 4점 — 인테리어 조화가 기대됨</option>
-              <option value="3점 (보통)">★★★☆☆ 3점 — 실제 쇼룸 조명 확인 희망</option>
+              <option value="쇼룸 직접 비교 후 결정">쇼룸 직접 비교 후 결정</option>
             </select>
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-champagne mb-2">거실 공간 정보 및 요청사항</label>
-          <textarea id="in-memo" rows="3" placeholder="예: 38평 아파트 거실 리모델링 예정, 소파 맞은편 벽면 설치 및 저녁 시간대 감상 위주 상담 희망"
-                    class="w-full px-4 py-3.5 rounded-xl bg-obsidian/80 border border-white/15 focus:outline-none focus:border-champagne text-sm text-pearl"></textarea>
+          <label class="block text-xs font-semibold text-champagne mb-1.5">거실 평형 및 요청사항</label>
+          <textarea id="in-memo" rows="3" placeholder="예: 34평 아파트 거실 리모델링 예정, 저녁 시간대 감상 위주 설치 문의"
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/15 focus:outline-none focus:border-champagne text-sm text-pearl"></textarea>
         </div>
 
         <button type="submit"
-                class="w-full py-4 rounded-xl bg-gradient-to-r from-[#C59B27] via-[#E5C158] to-[#C59B27] text-obsidian font-bold text-xs tracking-[0.15em] uppercase shadow-[0_10px_30px_rgba(212,175,55,0.3)] hover:scale-[1.01] transition-transform">
-          쇼룸 프라이빗 시연 · 상담 신청하기
+                class="w-full py-4 rounded-xl bg-gradient-to-r from-[#C59B27] via-[#E5C158] to-[#C59B27] text-obsidian font-bold text-xs tracking-widest uppercase shadow-[0_10px_25px_rgba(212,175,55,0.28)] hover:scale-[1.01] transition-transform">
+          쇼룸 체험 · 맞춤 상담 신청하기
         </button>
 
-        <div id="booking-result" class="hidden p-5 rounded-2xl bg-emeraldDark/80 border border-champagne text-pearl text-sm leading-relaxed">
-          <div class="font-bold text-champagneLight mb-1">프라이빗 쇼룸 및 설치 상담 접수가 완료되었습니다.</div>
-          <p id="booking-result-text" class="text-pearl/85"></p>
+        <div id="booking-result" class="hidden p-4 rounded-2xl bg-emeraldDark/80 border border-champagne text-pearl text-sm">
+          <div class="font-bold text-champagneLight mb-0.5">상담 신청이 완료되었습니다.</div>
+          <p id="booking-result-text" class="text-pearl/85 text-xs"></p>
         </div>
       </form>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="bg-obsidian py-12 border-t border-white/10 text-xs text-pearl/50">
+  <footer class="bg-obsidian py-10 border-t border-white/10 text-xs text-pearl/50">
     <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div>
-        <span class="font-display text-base text-pearl tracking-widest font-semibold">ART OF PERSONAL SPACE</span>
+        <span class="font-display text-sm text-pearl tracking-widest font-semibold">ART OF PERSONAL SPACE</span>
         <span class="mx-2 text-white/20">|</span>
-        <span>거실 조명·가구 배치에 맞춘 투명 화면 작품 연출 인테리어 서비스</span>
+        <span>거실 조명·가구 배치에 맞춘 투명 디스플레이 아트 인테리어</span>
       </div>
-      <div>
-        Project Team · 김영도 · 김성준 · 이채운
-      </div>
+      <div>Project Team · 김영도 · 김성준 · 이채운</div>
     </div>
   </footer>
 
   <script>
-    // 1. Ambient Cursor Aura
+    // Cursor Aura
     const aura = document.getElementById('cursor-aura');
     window.addEventListener('mousemove', (e) => {
       aura.style.left = e.clientX + 'px';
       aura.style.top = e.clientY + 'px';
     });
 
-    // 2. Hero 3D Tilt & Specular Glare
+    // Hero 3D Tilt
     const heroWrapper = document.getElementById('hero-tilt-wrapper');
     const heroGlare = document.getElementById('hero-glare');
     heroWrapper.addEventListener('mousemove', (e) => {
       const rect = heroWrapper.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-      const rotateX = ((y - centerY) / centerY) * -4.5;
-      const rotateY = ((x - centerX) / centerX) * 4.5;
-
+      const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -4;
+      const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 4;
       heroWrapper.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-      heroGlare.style.background = `radial-gradient(circle at ${(x / rect.width) * 100}% ${(y / rect.height) * 100}%, rgba(243, 229, 171, 0.22), transparent 60%)`;
+      heroGlare.style.background = `radial-gradient(circle at ${(x / rect.width) * 100}% ${(y / rect.height) * 100}%, rgba(243, 229, 171, 0.2), transparent 60%)`;
     });
     heroWrapper.addEventListener('mouseleave', () => {
       heroWrapper.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg)';
     });
 
-    // 3. Hero Art ON/OFF Toggle
+    // Hero ON/OFF
     function toggleHeroDisplay(isOn) {
       const art = document.getElementById('hero-art-canvas');
       const dot = document.getElementById('hero-dot');
@@ -871,20 +764,20 @@
       if (isOn) {
         art.style.opacity = '0.95';
         dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
-        label.textContent = 'GALLERY MODE ON · 저녁 소파 휴식';
+        label.textContent = 'ART ON · 저녁 거실 연출';
         onBtn.className = 'px-3.5 py-1 rounded-full bg-champagne text-obsidian font-bold transition-all';
         offBtn.className = 'px-3.5 py-1 rounded-full text-pearl/70 hover:text-white transition-all';
       } else {
         art.style.opacity = '0';
         dot.className = 'w-2 h-2 rounded-full bg-neutral-500';
-        label.textContent = 'TRANSPARENT GLASS OFF · 거실 공간 투과';
+        label.textContent = 'GLASS OFF · 뒤쪽 거실 투과';
         offBtn.className = 'px-3.5 py-1 rounded-full bg-champagne text-obsidian font-bold transition-all';
         onBtn.className = 'px-3.5 py-1 rounded-full text-pearl/70 hover:text-white transition-all';
       }
     }
 
-    // 4. Interactive A/B Split-Screen Drag Slider
-    const splitStage = document.getElementById('split-stage');
+    // Exact 1:1 Aligned Split-Screen Slider (Bound strictly to #screen-viewport)
+    const screenViewport = document.getElementById('screen-viewport');
     const layerAClip = document.getElementById('layer-a-clip');
     const splitDivider = document.getElementById('split-divider');
     let isDraggingSplit = false;
@@ -894,34 +787,33 @@
       layerAClip.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
       splitDivider.style.left = clamped + '%';
 
-      // Highlight quick preset buttons
       ['view-a', 'view-split', 'view-b'].forEach(id => {
-        document.getElementById(id).className = 'py-3 px-2 rounded-xl border border-white/10 hover:border-champagne/60 text-xs font-medium transition-all';
+        document.getElementById(id).className = 'py-2.5 rounded-xl border border-white/10 hover:border-champagne/60 text-xs font-medium transition-all';
       });
-      if (clamped >= 90) {
-        document.getElementById('view-a').className = 'py-3 px-2 rounded-xl border border-champagne bg-champagne/20 text-champagneLight text-xs font-bold transition-all';
-      } else if (clamped <= 10) {
-        document.getElementById('view-b').className = 'py-3 px-2 rounded-xl border border-champagne bg-champagne/20 text-champagneLight text-xs font-bold transition-all';
+      if (clamped >= 92) {
+        document.getElementById('view-a').className = 'py-2.5 rounded-xl border border-champagne bg-champagne/20 text-champagneLight text-xs font-bold transition-all';
+      } else if (clamped <= 8) {
+        document.getElementById('view-b').className = 'py-2.5 rounded-xl border border-champagne bg-champagne/20 text-champagneLight text-xs font-bold transition-all';
       } else if (Math.abs(clamped - 50) <= 5) {
-        document.getElementById('view-split').className = 'py-3 px-2 rounded-xl border border-champagne bg-champagne/20 text-champagneLight text-xs font-bold transition-all';
+        document.getElementById('view-split').className = 'py-2.5 rounded-xl border border-champagne bg-champagne/20 text-champagneLight text-xs font-bold transition-all';
       }
     }
 
     function handleSplitMove(clientX) {
-      const rect = splitStage.getBoundingClientRect();
+      const rect = screenViewport.getBoundingClientRect();
       const percent = ((clientX - rect.left) / rect.width) * 100;
       setSplitRatio(percent);
     }
 
-    splitStage.addEventListener('mousedown', (e) => { isDraggingSplit = true; handleSplitMove(e.clientX); });
+    screenViewport.addEventListener('mousedown', (e) => { isDraggingSplit = true; handleSplitMove(e.clientX); });
     window.addEventListener('mousemove', (e) => { if (isDraggingSplit) handleSplitMove(e.clientX); });
     window.addEventListener('mouseup', () => { isDraggingSplit = false; });
 
-    splitStage.addEventListener('touchstart', (e) => { isDraggingSplit = true; handleSplitMove(e.touches[0].clientX); }, { passive: true });
+    screenViewport.addEventListener('touchstart', (e) => { isDraggingSplit = true; handleSplitMove(e.touches[0].clientX); }, { passive: true });
     window.addEventListener('touchmove', (e) => { if (isDraggingSplit) handleSplitMove(e.touches[0].clientX); }, { passive: true });
     window.addEventListener('touchend', () => { isDraggingSplit = false; });
 
-    // 5. TPO Modes & Fine Controls
+    // TPO Presets & Controls
     let simPlaying = true;
     function setTPOMode(mode) {
       const daylight = document.getElementById('sim-daylight');
@@ -930,9 +822,9 @@
       const playBtn = document.getElementById('motion-toggle-btn');
 
       ['morning', 'evening', 'night'].forEach(m => {
-        document.getElementById('tpo-btn-' + m).className = 'w-full p-3.5 rounded-2xl border border-white/10 hover:border-champagne/50 flex items-center justify-between text-left transition-all';
+        document.getElementById('tpo-btn-' + m).className = 'w-full p-3 rounded-2xl border border-white/10 hover:border-champagne/50 flex items-center justify-between text-left transition-all';
       });
-      document.getElementById('tpo-btn-' + mode).className = 'w-full p-3.5 rounded-2xl border border-champagne bg-champagne/15 flex items-center justify-between text-left transition-all';
+      document.getElementById('tpo-btn-' + mode).className = 'w-full p-3 rounded-2xl border border-champagne bg-champagne/15 flex items-center justify-between text-left transition-all';
 
       if (mode === 'morning') {
         daylight.style.opacity = '0.42';
@@ -990,7 +882,7 @@
       document.getElementById('val-trans').textContent = val + '%';
     }
 
-    // 6. Quote Simulator with Smooth Number Animation
+    // Quote Simulator
     let panelSize = '77';
     let currentDisplayedTotal = 7780;
 
@@ -999,11 +891,11 @@
       const b77 = document.getElementById('q-btn-77');
       const b55 = document.getElementById('q-btn-55');
       if (size === '77') {
-        b77.className = 'p-4 rounded-2xl border border-champagne bg-champagne/15 text-left transition-all';
-        b55.className = 'p-4 rounded-2xl border border-white/15 hover:border-champagne/60 text-left transition-all';
+        b77.className = 'p-3.5 rounded-2xl border border-champagne bg-champagne/15 text-left transition-all';
+        b55.className = 'p-3.5 rounded-2xl border border-white/15 hover:border-champagne/60 text-left transition-all';
       } else {
-        b55.className = 'p-4 rounded-2xl border border-champagne bg-champagne/15 text-left transition-all';
-        b77.className = 'p-4 rounded-2xl border border-white/15 hover:border-champagne/60 text-left transition-all';
+        b55.className = 'p-3.5 rounded-2xl border border-champagne bg-champagne/15 text-left transition-all';
+        b77.className = 'p-3.5 rounded-2xl border border-white/15 hover:border-champagne/60 text-left transition-all';
       }
       updateEstimate();
     }
@@ -1011,7 +903,7 @@
     function animateTotalNumber(target) {
       const el = document.getElementById('out-total');
       const start = currentDisplayedTotal;
-      const duration = 350;
+      const duration = 300;
       const startTime = performance.now();
 
       function tick(now) {
@@ -1044,30 +936,26 @@
       const extra = document.getElementById('q-extra-range').value;
       const inst = document.getElementById('q-install-select').selectedOptions[0].text;
       document.getElementById('in-memo').value =
-        `[선택 견적 구성]\n- 패널 사양: ${panelSize}형 투명 OLED\n- 시공 방식: ${inst}\n- 추가 명화: ${extra}점 (예상 합계 ${total})\n\n거실 설치 및 쇼룸 프라이빗 시연 상담을 신청합니다.`;
+        `[선택 견적] ${panelSize}형 투명 OLED / ${inst} / 추가 작품 ${extra}점 (예상 합계 ${total})`;
     }
 
-    // 7. Booking Form Submit
+    // Form Submit
     function submitBooking(e) {
       e.preventDefault();
       const name = document.getElementById('in-name').value;
       const type = document.getElementById('in-type').value;
       const pref = document.getElementById('in-pref').value;
-
       document.getElementById('booking-result-text').textContent =
-        `${name} 님의 [${type}] 신청(선호 연출: ${pref})이 정상적으로 접수되었습니다. 전담 공간 큐레이터가 입력하신 연락처로 쇼룸 예약 일정과 맞춤 안내를 드리겠습니다.`;
+        `${name} 님의 [${type}] 신청(선호 연출: ${pref})이 접수되었습니다. 담당 컨설턴트가 곧 연락드리겠습니다.`;
       document.getElementById('booking-result').classList.remove('hidden');
     }
 
-    // 8. Scroll Reveal Observer
+    // Scroll Reveal
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
+        if (entry.isIntersecting) entry.target.classList.add('visible');
       });
-    }, { threshold: 0.12 });
-
+    }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
 </body>
